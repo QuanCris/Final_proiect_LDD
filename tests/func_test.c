@@ -637,6 +637,7 @@ static int tc12(void)
 			 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
 	char buf[64], *edge;
 	char *src = malloc(cap), *dst = malloc(cap);
+	size_t step;
 	ssize_t n;
 
 	CHECK(map != MAP_FAILED, "mmap");
@@ -670,19 +671,30 @@ static int tc12(void)
 	NOTE("write() tu (void*)1, vung nua hop le (8 va 200 byte): deu EFAULT;"
 	     " buffer chi con \"KEEPME12\", sau do EAGAIN");
 
-	/* EFAULT o doan thu hai khi du lieu vat qua cuoi mang vong */
+	/*
+	 * EFAULT khi du lieu vat qua cuoi mang vong. Test khong biet head dang o
+	 * dau, nen lap lai voi head dich di 20 byte moi lan cho het mot vong:
+	 * moi vi tri head deu duoc thu, ke ca khi 60 byte du lieu vat qua cuoi
+	 * mang (head > cap - 60) va khi loi roi vao lan chep thu hai (head >
+	 * cap - 30, vi user buffer chi hop le 30 byte dau).
+	 */
 	fill_pattern(src, cap, 5);
-	CHECK(write(w, src, cap - 20) == (ssize_t)(cap - 20), "prefill");
-	CHECK(read(r, dst, cap - 20) == (ssize_t)(cap - 20), "move head");
-	CHECK(write(w, src, 60) == 60, "wrapping data");
 	memset(map, 0, pg);
-	errno = 0;
-	CHECK(read(r, map + pg - 30, 60) == -1 && errno == EFAULT,
-	      "wrapped read with fault in 2nd half");
-	n = read(r, dst, cap);
-	CHECK(n == 60 && !memcmp(dst, src, 60), "wrapped data changed %zd", n);
-	NOTE("du lieu 60 byte vat qua bien mang, user buffer loi o nua sau: EFAULT,"
-	     " doc lai van du 60 byte");
+	for (step = 0; step <= cap / 20; step++) {
+		CHECK(write(w, src, 60) == 60, "data, step %zu", step);
+		errno = 0;
+		CHECK(read(r, map + pg - 30, 60) == -1 && errno == EFAULT,
+		      "read with fault after 30 byte, step %zu", step);
+		n = read(r, dst, cap);
+		CHECK(n == 60 && !memcmp(dst, src, 60),
+		      "data changed after EFAULT, step %zu, got %zd", step, n);
+		/* doi head them cap - 40 byte: tong cong dich 20 byte moi vong */
+		CHECK(write(w, src, cap - 40) == (ssize_t)(cap - 40), "advance");
+		CHECK(read(r, dst, cap) == (ssize_t)(cap - 40), "advance");
+	}
+	NOTE("60 byte du lieu, head dich 20 byte x %zu lan (ca vong, gom cac vi tri"
+	     " vat qua bien mang), user buffer loi sau 30 byte: deu EFAULT,"
+	     " doc lai van du 60 byte", step);
 	munmap(map, 2 * pg);
 	free(src);
 	free(dst);

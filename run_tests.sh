@@ -44,7 +44,7 @@ exec > >(tee "$OUT/test_run.log") 2>&1
 KO=$SRC/sbpipe.ko
 FUNC=$ROOT/tests/func_test
 STRESS=$ROOT/tests/stress_test
-BAD='Oops|BUG:|WARNING:|Call Trace|general protection|scheduling while atomic|sleeping function called|blocked for more than|soft lockup|hard LOCKUP|self-detected stall|kernel panic|list_(add|del) corruption|usercopy:|UBSAN|KASAN|refcount_t:'
+BAD='Oops|BUG:|kernel BUG|invalid opcode|WARNING:|Call Trace|general protection|scheduling while atomic|sleeping function called|blocked for more than|soft lockup|hard LOCKUP|self-detected stall|kernel panic|list_(add|del) corruption|usercopy:|UBSAN|KASAN|refcount_t:'
 
 declare -A RESULT NOTE
 ORDER=()
@@ -59,6 +59,22 @@ klog_between() {
 		index($0, a) { on = 1; next }
 		index($0, b) { on = 0 }
 		on'
+}
+
+# In cac dong loi giua hai dau danh dau. Neu khong doc duoc dmesg hoac khong
+# tim thay dau danh dau thi cung in ra mot dong loi, de test khong PASS nham.
+klog_bad() {
+	local log
+	if ! log=$(dmesg 2>&1); then
+		echo "KHONG DOC DUOC DMESG: $log"
+		return
+	fi
+	if ! grep -qF "sbpipe-test[$RUN_ID]: $1" <<< "$log" ||
+	   ! grep -qF "sbpipe-test[$RUN_ID]: $2" <<< "$log"; then
+		echo "KHONG TIM THAY DAU DANH DAU '$1' / '$2' TRONG DMESG"
+		return
+	fi
+	klog_between "$1" "$2" | grep -E "$BAD"
 }
 
 record() {	# record ID PASS|FAIL "ghi chu"
@@ -76,11 +92,11 @@ run_tc() {
 	rc=$?
 	sleep 0.2
 	kmark "[$id] end"
-	bad=$(klog_between "[$id] begin" "[$id] end" | grep -E "$BAD")
+	bad=$(klog_bad "[$id] begin" "[$id] end")
 	if [ -n "$bad" ]; then
 		echo "    dmesg trong luc chay $id co loi:"
 		echo "$bad" | sed 's/^/      /'
-		record "$id" FAIL "dmesg co Oops/BUG/WARNING"
+		record "$id" FAIL "dmesg co loi/khong kiem tra duoc"
 	elif [ $rc -eq 124 ] || [ $rc -eq 137 ]; then
 		record "$id" FAIL "qua thoi gian ${tmo}s (bi kill)"
 	elif [ $rc -ne 0 ]; then
@@ -174,7 +190,7 @@ check "capacity mac dinh = 4096" \
 dmesg | grep 'sbpipe: registered' | tail -2 | sed 's/^/      /'
 chmod 666 /dev/sbpipe0 /dev/sbpipe1
 kmark "[TC01] end"
-bad=$(klog_between "[TC01] begin" "[TC01] end" | grep -E "$BAD")
+bad=$(klog_bad "[TC01] begin" "[TC01] end")
 [ -n "$bad" ] && { echo "$bad"; ok=0; }
 [ $ok = 1 ] && record TC01 PASS "" || record TC01 FAIL "xem log"
 echo "  => TC01 ${RESULT[TC01]}"
@@ -223,7 +239,7 @@ check "khong de lai node/class/major sau lan nap loi" no_residue || ok=0
 check "nap lai capacity mac dinh" load || ok=0
 chmod 666 /dev/sbpipe0 /dev/sbpipe1
 kmark "[TC15] end"
-bad=$(klog_between "[TC15] begin" "[TC15] end" | grep -E "$BAD")
+bad=$(klog_bad "[TC15] begin" "[TC15] end")
 [ -n "$bad" ] && { echo "$bad"; ok=0; }
 [ $ok = 1 ] && record TC15 PASS "" || record TC15 FAIL "xem log"
 echo "  => TC15 ${RESULT[TC15]}"
@@ -243,7 +259,7 @@ wait $p1; rc1=$?
 cat "$OUT/stress0.log" "$OUT/stress1.log"
 sleep 0.2
 kmark "[TC16] end"
-bad=$(klog_between "[TC16] begin" "[TC16] end" | grep -E "$BAD")
+bad=$(klog_bad "[TC16] begin" "[TC16] end")
 if [ -n "$bad" ]; then
 	echo "$bad"
 	record TC16 FAIL "dmesg co loi"
@@ -292,17 +308,18 @@ done
 if kill -0 $catpid 2>/dev/null; then
 	echo "      cat khong nhan EOF sau 5 s khi writer cuoi dong"
 	kill -9 $catpid
-	ok=0
 fi
 wait $catpid 2>/dev/null
-echo "      writer dong: cat nhan EOF va thoat voi ma $?"
+catrc=$?
+echo "      writer cuoi dong: cat thoat voi ma $catrc"
+check "cat nhan EOF va thoat binh thuong (ma 0)" [ $catrc -eq 0 ] || ok=0
 wait $holder 2>/dev/null
 check "rmmod thanh cong sau khi dong het file" rmmod sbpipe || ok=0
 check "khong con /dev/sbpipe*, /sys/class/sbpipe, /sys/module/sbpipe, major" no_residue || ok=0
 check "nap/go lai lan nua van sach" bash -c "insmod '$KO' && rmmod sbpipe" || ok=0
 check "khong de lai gi" no_residue || ok=0
 kmark "[TC14] end"
-bad=$(klog_between "[TC14] begin" "[TC14] end" | grep -E "$BAD")
+bad=$(klog_bad "[TC14] begin" "[TC14] end")
 [ -n "$bad" ] && { echo "$bad"; ok=0; }
 [ $ok = 1 ] && record TC14 PASS "" || record TC14 FAIL "xem log"
 echo "  => TC14 ${RESULT[TC14]}"
@@ -314,9 +331,11 @@ echo "[TC18] dmesg toan bo lan chay khong co Oops/BUG/WARNING"
 klog_between "===== suite begin ($VARIANT) =====" "===== suite end ($VARIANT) =====" \
 	> "$OUT/dmesg_suite.log"
 dmesg > "$OUT/dmesg.log"
-nbad=$(grep -cE "$BAD" "$OUT/dmesg_suite.log")
+# klog_bad con bao loi neu khong doc duoc dmesg hoac mat dau danh dau
+bad=$(klog_bad "===== suite begin ($VARIANT) =====" "===== suite end ($VARIANT) =====")
+nbad=$(grep -c . <<< "$bad")
 echo "      so dong kernel log trong lan chay: $(wc -l < "$OUT/dmesg_suite.log"), dong loi: $nbad"
-grep -E "$BAD" "$OUT/dmesg_suite.log" | head -20 | sed 's/^/      /'
+[ -n "$bad" ] && echo "$bad" | head -20 | sed 's/^/      /'
 echo "      tainted=$(cat /proc/sys/kernel/tainted) (4096 = module ngoai cay, 8192 = module chua ky)"
 [ "$nbad" -eq 0 ] && record TC18 PASS "" || record TC18 FAIL "$nbad dong loi"
 echo "  => TC18 ${RESULT[TC18]}"

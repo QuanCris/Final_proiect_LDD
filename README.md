@@ -71,14 +71,15 @@ make -C tests               # func_test, stress_test
 
 ```bash
 sudo insmod driver/sbpipe.ko                 # capacity mặc định 4096
-sudo insmod driver/sbpipe.ko capacity=128    # hoặc chọn dung lượng khác (64..1048576)
+# sudo insmod driver/sbpipe.ko capacity=128  # thay cho dòng trên nếu muốn dung lượng khác (64..1048576)
 ls -l /dev/sbpipe0 /dev/sbpipe1
 cat /sys/module/sbpipe/parameters/capacity
 
 sudo chmod 666 /dev/sbpipe0
+exec 3>/dev/sbpipe0                          # mở writer trước, nếu không cat nhận EOF ngay
 cat /dev/sbpipe0 &                           # reader ngủ chờ dữ liệu
-exec 3>/dev/sbpipe0; echo hello >&3          # reader in "hello"
-exec 3>&-                                    # writer cuối đóng -> reader nhận EOF
+echo hello >&3                               # reader in "hello"
+exec 3>&-                                    # writer cuối đóng -> cat nhận EOF và thoát
 sudo rmmod sbpipe
 ```
 
