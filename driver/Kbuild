@@ -1,0 +1,4 @@
+obj-m := sbpipe.o
+
+SBPIPE_BUG ?= 0
+ccflags-y += -DSBPIPE_BUG=$(SBPIPE_BUG)
