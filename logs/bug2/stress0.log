@@ -1,0 +1,9 @@
+[TC16a] stress /dev/sbpipe0: 4 writer, 4 reader, 60 s, record 48 byte
+    t= 10s  written=         0  read=         0 records
+    t= 20s  written=         0  read=         0 records
+    t= 30s  written=         0  read=         0 records
+    t= 40s  written=         0  read=         0 records
+    t= 50s  written=         0  read=         0 records
+    t= 60s  written=         0  read=         0 records
+    thread bi ket: writers_done=0 readers_done=1
+[TC16a] FAIL

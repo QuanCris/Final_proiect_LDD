@@ -1,0 +1,4 @@
+make: Entering directory '/home/student/sbpipe/tests'
+cc -O2 -g -Wall -Wextra -pthread -o func_test func_test.c -pthread
+cc -O2 -g -Wall -Wextra -pthread -o stress_test stress_test.c -pthread
+make: Leaving directory '/home/student/sbpipe/tests'

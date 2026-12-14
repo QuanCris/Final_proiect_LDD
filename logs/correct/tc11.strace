@@ -1,0 +1,40 @@
+2841  read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0 \250\2\0\0\0\0\0"..., 832) = 832
+2841  read(3, "4096\n", 4096)           = 5
+2841  write(1, "[TC11] signal khi dang ngu -> ER"..., 42) = 42
+2841  read(3, "", 4096)                 = 0
+2841  read(3, "", 4096)                 = 0
+2842  read(5 <unfinished ...>
+2841  read(7, "2842 (func_test) S 2839 2838 209"..., 1024) = 310
+2842  <... read resumed>, 0x7ffe7e654e50, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+2842  --- SIGUSR1 {si_signo=SIGUSR1, si_code=SI_TKILL, si_pid=2841, si_uid=0} ---
+2841  write(1, "    read ngu + SIGUSR1 (khong SA"..., 61) = 61
+2843  read(5 <unfinished ...>
+2841  read(7, "2843 (func_test) S 2839 2838 209"..., 1024) = 310
+2843  <... read resumed>, 0x7ffe7e654e50, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+2843  --- SIGUSR1 {si_signo=SIGUSR1, si_code=SI_TKILL, si_pid=2841, si_uid=0} ---
+2843  read(5 <unfinished ...>
+2841  read(7, "2843 (func_test) S 2839 2838 209"..., 1024) = 310
+2841  write(3, "ok", 2)                 = 2
+2843  <... read resumed>, "ok", 32)     = 2
+2841  write(1, "    read ngu + SIGUSR1 (SA_RESTA"..., 102) = 102
+2841  write(4, "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"..., 1024) = 1024
+2841  write(4, "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"..., 1024) = 1024
+2841  write(4, "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"..., 1024) = 1024
+2841  write(4, "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"..., 1024) = 1024
+2841  write(4, "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"..., 1024) = -1 EAGAIN (Resource temporarily unavailable)
+2844  write(3, "abc", 3 <unfinished ...>
+2841  read(7, "2844 (func_test) S 2839 2838 209"..., 1024) = 310
+2844  <... write resumed>)              = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+2844  --- SIGUSR1 {si_signo=SIGUSR1, si_code=SI_TKILL, si_pid=2841, si_uid=0} ---
+2841  write(1, "    write ngu (buffer day) + SIG"..., 76) = 76
+2845  write(3, "abc", 3 <unfinished ...>
+2841  read(7, "2845 (func_test) S 2839 2838 209"..., 1024) = 310
+2845  <... write resumed>)              = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+2845  --- SIGUSR1 {si_signo=SIGUSR1, si_code=SI_TKILL, si_pid=2841, si_uid=0} ---
+2845  write(3, "abc", 3 <unfinished ...>
+2841  read(7, "2845 (func_test) S 2839 2838 209"..., 1024) = 310
+2841  read(6, "SSSSSSSSSS", 10)         = 10
+2845  <... write resumed>)              = 3
+2841  read(6, "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"..., 4160) = 4089
+2841  write(1, "    write ngu + SIGUSR1 (SA_REST"..., 114) = 114
+2841  write(1, "[TC11] PASS\n", 12)     = 12

@@ -1,0 +1,258 @@
+==================================================================
+ sbpipe test suite  -  variant: bug1  -  2026-12-14 18:24:01 UTC
+==================================================================
+kernel   : 7.0.0-48-generic  (x86_64)
+host     : uetsys, Ubuntu 26.04.1 LTS
+cpus     : 4 (QEMU TCG CPU version 2.5+)
+compiler : gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+stress   : 60s
+run id   : 1797272641
+
+---- build ----
+make: Entering directory '/home/student/sbpipe/build/bug1'
+make -C "/lib/modules/7.0.0-48-generic/build" M="/home/student/sbpipe/build/bug1" CC=x86_64-linux-gnu-gcc SBPIPE_BUG=1 modules
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-48-generic'
+make[2]: Entering directory '/home/student/sbpipe/build/bug1'
+  CC [M]  sbpipe.o
+  MODPOST Module.symvers
+  CC [M]  sbpipe.mod.o
+  CC [M]  .module-common.o
+  LD [M]  sbpipe.ko
+  BTF [M] sbpipe.ko
+Skipping BTF generation for sbpipe.ko due to unavailability of vmlinux
+make[2]: Leaving directory '/home/student/sbpipe/build/bug1'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-48-generic'
+make: Leaving directory '/home/student/sbpipe/build/bug1'
+make: Entering directory '/home/student/sbpipe/tests'
+cc -O2 -g -Wall -Wextra -pthread -o func_test func_test.c -pthread
+cc -O2 -g -Wall -Wextra -pthread -o stress_test stress_test.c -pthread
+make: Leaving directory '/home/student/sbpipe/tests'
+warnings/errors (driver, driver W=1, tests): 0
+
+[TC01] build khong canh bao, nap module, /dev/sbpipe0..1 tu dong
+    [ok]   0 warning khi bien dich (make, make W=1, tests)
+    [ok]   vermagic = 7.0.0-48-generic khop uname -r
+    [ok]   insmod sbpipe.ko
+      crw------- 1 root root 239, 0 Dec 14 18:25 /dev/sbpipe0
+      crw------- 1 root root 239, 1 Dec 14 18:25 /dev/sbpipe1
+      /proc/devices: 239 sbpipe
+      /sys/class/sbpipe/sbpipe0/dev = 239:0
+    [ok]   sbpipe0 la char device 239:0
+    [ok]   sysfs dev cua sbpipe0 = 239:0
+      /sys/class/sbpipe/sbpipe1/dev = 239:1
+    [ok]   sbpipe1 la char device 239:1
+    [ok]   sysfs dev cua sbpipe1 = 239:1
+    [ok]   capacity mac dinh = 4096
+      [  172.229252] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
+      [  172.230137] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
+  => TC01 PASS
+
+[TC02] stream_open: lseek/pread/pwrite -> ESPIPE
+    lseek(fd, 0, SEEK_SET)  = -1 errno=ESPIPE
+    lseek SEEK_CUR/SEEK_END = -1 errno=ESPIPE
+    pread/pwrite            = -1 errno=ESPIPE
+[TC02] PASS
+  => TC02 PASS 
+
+[TC03] read(): FIFO, toi da count byte, xoa byte da doc
+    write "ABCDEFGHIJ","KLM"; read(4)   = 4 "ABCD"
+    read(100) = 9 "EFGHIJKLM" (chi tra so byte dang co)
+    read(1)   = -1 EAGAIN: byte da doc bi xoa khoi buffer
+[TC03] PASS
+  => TC03 PASS 
+
+[TC04] ring buffer quay vong, chua dung capacity byte
+    ghi 4000, doc 3990, ghi 200 qua bien mang: doc lai 210 byte dung thu tu
+    write(5120) = 4096 (= capacity), write(1) = EAGAIN, read = 4096
+[TC04] PASS
+  => TC04 PASS 
+
+[TC05] read() ngu khi rong va con writer
+    sau 300 ms: read() chua tra ve, thread o trang thai S, wchan=sbpipe_read
+    write("wake") -> reader thuc day sau 0.66 ms, read = 4 "wake"
+[TC05] PASS
+  => TC05 PASS 
+
+[TC06] read() = 0 khi rong va khong con writer
+    (a) khong co writer: read() = 0 sau 0.16 ms
+    (b) writer dong khi con 4 byte: read() = 4 "tail", lan sau = 0
+    (c) reader dang ngu, writer cuoi dong -> read() = 0 sau 1.41 ms
+[TC06] PASS
+  => TC06 PASS 
+
+[TC07] write() luu nhieu nhat co the khi con cho
+    con 96 byte trong: write(500) (fd chan) = 96 sau 0.07 ms, khong ngu
+    doc lai 4096 byte dung noi dung
+[TC07] PASS
+  => TC07 PASS 
+
+[TC08] write() ngu khi buffer day
+    buffer day: write(10) chua tra ve sau 300 ms, trang thai S, wchan=sbpipe_write
+    read(100) -> writer thuc day sau 0.56 ms, write = 10
+    du lieu sau cung trong buffer la "0123456789"
+[TC08] PASS
+  => TC08 PASS 
+
+[TC09] write() <= 64 byte nguyen khoi, khong xen ke
+    (a) con 30 byte: write(64), write(31) voi O_NONBLOCK = EAGAIN, khong ghi mot phan
+        write(64) chan: van ngu khi con 63 byte, ghi ca khoi khi du 64 byte
+    (b) 8 writer x 3000 ban ghi (8..64 byte), 1 reader: doc 0 ban ghi, hong/xen ke=1, write tra thieu=0, du=237 byte
+    FAIL at line 510: bad == 0 && bad_ret == 0 && have == 0 && records == (size_t)T9_WRITERS * T9_RECORDS (errno=11 Resource temporarily unavailable)
+    interleaving detected
+[TC09] FAIL
+  => TC09 FAIL ma thoat 1
+
+[TC10] O_NONBLOCK -> EAGAIN
+    buffer rong, con writer: read() = -1 EAGAIN sau 0.250 ms
+    buffer day: write() = -1 EAGAIN sau 0.057 ms
+    bat O_NONBLOCK bang fcntl(F_SETFL) tren fd dang chan: read() = EAGAIN
+[TC10] PASS
+  => TC10 PASS 
+
+[TC11] signal khi dang ngu -> ERESTARTSYS
+    read ngu + SIGUSR1 (khong SA_RESTART): read() = -1 EINTR
+    read ngu + SIGUSR1 (SA_RESTART): handler chay 1 lan, read() tu goi lai, tra 2 "ok" khi co du lieu
+    write ngu (buffer day) + SIGUSR1 (khong SA_RESTART): write() = -1 EINTR
+    write ngu + SIGUSR1 (SA_RESTART): write() tu goi lai, tra 3 khi co cho; lan EINTR truoc do khong ghi byte nao
+[TC11] PASS
+  => TC11 PASS 
+
+[TC12] con tro user loi -> EFAULT, buffer khong doi
+    read() vao (void*)1, NULL, vung 4 hop le + 4 PROT_NONE: deu EFAULT; doc lai van du 8 byte "KEEPME12"
+    write() tu (void*)1, vung nua hop le (8 va 200 byte): deu EFAULT; buffer chi con "KEEPME12", sau do EAGAIN
+    du lieu 60 byte vat qua bien mang, user buffer loi o nua sau: EFAULT, doc lai van du 60 byte
+[TC12] PASS
+  => TC12 PASS 
+
+[TC13] poll(): POLLIN/POLLOUT dung trang thai
+    rong:        POLLIN=0  POLLOUT=1
+    10 byte:     POLLIN=1  POLLOUT=1
+    day:         POLLIN=1  POLLOUT=0
+    day - 1:     POLLIN=1  POLLOUT=1
+    poll(POLLOUT) chan khi day, reader doc 100 byte -> tra POLLOUT sau 200.5 ms
+    poll(POLLIN) chan khi rong, writer ghi 1 byte -> tra POLLIN sau 200.7 ms
+    rong va khong con writer: revents=POLLHUP (read() se tra 0)
+[TC13] PASS
+  => TC13 PASS 
+
+[TC11b] strace: driver tra ve ERESTARTSYS khi dang ngu nhan signal
+      2442  <... read resumed>, 0x7ffea47f0cf0, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+      2444  <... read resumed>, 0x7ffea47f0cf0, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+      2445  <... write resumed>)              = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+      2446  <... write resumed>)              = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+      so lan ERESTARTSYS trong strace: 4
+  => TC11b PASS
+
+[TC15] capacity mac dinh, capacity=128, capacity=10 bi tu choi
+[TC15] hai thiet bi doc lap, capacity theo tham so
+    capacity=4096: write(capacity+100) vao sbpipe0 = 4096
+    sbpipe0 day nhung sbpipe1 van rong (read=EAGAIN) va ghi duoc
+    doc sbpipe1 = "B1", doc sbpipe0 = 4096 byte 'A': khong lan du lieu
+[TC15] PASS
+    [ok]   insmod capacity=128
+[TC15] hai thiet bi doc lap, capacity theo tham so
+    capacity=128: write(capacity+100) vao sbpipe0 = 128
+    sbpipe0 day nhung sbpipe1 van rong (read=EAGAIN) va ghi duoc
+    doc sbpipe1 = "B1", doc sbpipe0 = 128 byte 'A': khong lan du lieu
+[TC15] PASS
+      insmod capacity=10 -> rc=1: insmod: ERROR: could not insert module /home/student/sbpipe/build/bug1/sbpipe.ko: Invalid parameters
+    [ok]   capacity=10 bi tu choi
+    [ok]   khong de lai node/class/major sau lan nap loi
+    [ok]   nap lai capacity mac dinh
+  => TC15 PASS
+
+[TC16] stress 60s: sbpipe0 (4W/4R, 48 B) va sbpipe1 (4W/4R, 64 B) cung luc
+[TC16a] stress /dev/sbpipe0: 4 writer, 4 reader, 60 s, record 48 byte
+    t= 10s  written=   1399694  read=   2334854 records
+    t= 20s  written=   2708176  read=   4578127 records
+    t= 30s  written=   3985040  read=   6746848 records
+    t= 40s  written=   5106820  read=   8425645 records
+    t= 50s  written=   6759243  read=  10936458 records
+    t= 60s  written=   8359959  read=  13378646 records
+    writer 0:    2343607 records, short=0
+    writer 1:    1433084 records, short=0
+    writer 2:    2264799 records, short=0
+    writer 3:    2318508 records, short=0
+    reader 0:    6211967 records,   1065721872 bytes, eof=0
+    reader 1:    6593097 records,   1122210192 bytes, eof=0
+    reader 2:    6537825 records,   1101226848 bytes, eof=0
+    reader 3:    6427971 records,   1103638128 bytes, eof=0
+    total written=8359998 records (401279904 bytes), total read=25770860 records (4392797040 bytes)
+    lost=4401368 duplicated=21812230 corrupt/mixed=65745745 out_of_order=1473455 misaligned_reads=0 short_writes=0 no_eof=4 errors=0
+[TC16a] FAIL
+[TC16b] stress /dev/sbpipe1: 4 writer, 4 reader, 60 s, record 64 byte
+    t= 10s  written=   1513097  read=   4164750 records
+    t= 20s  written=   2954464  read=   8245644 records
+    t= 30s  written=   4329497  read=  11856944 records
+    t= 40s  written=   5527347  read=  15109762 records
+    t= 50s  written=   7362821  read=  20046707 records
+    t= 60s  written=   9143467  read=  24732223 records
+    writer 0:    2271284 records, short=0
+    writer 1:    2361342 records, short=0
+    writer 2:    2253755 records, short=0
+    writer 3:    2257090 records, short=0
+    reader 0:   11837174 records,    758540416 bytes, eof=0
+    reader 1:   12123091 records,    776903296 bytes, eof=0
+    reader 2:   11878648 records,    761378432 bytes, eof=0
+    reader 3:   12024304 records,    770513728 bytes, eof=0
+    total written=9143471 records (585182144 bytes), total read=47863217 records (3067335872 bytes)
+    lost=4600146 duplicated=43319892 corrupt/mixed=63906 out_of_order=2664991 misaligned_reads=0 short_writes=0 no_eof=4 errors=0
+[TC16b] FAIL
+  => TC16 FAIL sbpipe0 rc=1, sbpipe1 rc=1
+
+[TC17] khong ngu khi giu lock phia danh thuc can
+    thiet bi khong rong sau khi doc 16777216 byte: trang thai hong
+[TC17] FAIL
+  => TC17 FAIL ma thoat 1
+
+[TC14] rmmod bi tu choi khi con file mo; dong het thi go sach
+      fd 3 dang mo /dev/sbpipe0; lsmod: sbpipe                 16384  2
+      rmmod -> rc=1: rmmod: ERROR: Module sbpipe is in use
+    [ok]   rmmod bi tu choi khi con fd mo
+    [ok]   module van con nap
+/home/student/sbpipe/run_tests.sh: line 280:  2526 Segmentation fault         cat /dev/sbpipe1 > /dev/null
+      pid 2524 giu fd ghi /dev/sbpipe1; cat (pid 2526) dang ngu trong read(): state= wchan=
+      rmmod -> rc=1: rmmod: ERROR: Module sbpipe is in use
+    [ok]   rmmod bi tu choi khi reader dang ngu
+      writer dong: cat nhan EOF va thoat voi ma 139
+    [ok]   rmmod thanh cong sau khi dong het file
+    [ok]   khong con /dev/sbpipe*, /sys/class/sbpipe, /sys/module/sbpipe, major
+    [ok]   nap/go lai lan nua van sach
+    [ok]   khong de lai gi
+[  268.458963] usercopy: Kernel memory exposure attempt detected from SLUB object 'kmalloc-rnd-10-4k' (offset 0, size 62592)!
+[  268.461689] Oops: invalid opcode: 0000 [#1] SMP NOPTI
+[  268.472922] Call Trace:
+  => TC14 FAIL
+
+[TC18] dmesg toan bo lan chay khong co Oops/BUG/WARNING
+      so dong kernel log trong lan chay: 127, dong loi: 3
+      [  268.458963] usercopy: Kernel memory exposure attempt detected from SLUB object 'kmalloc-rnd-10-4k' (offset 0, size 62592)!
+      [  268.461689] Oops: invalid opcode: 0000 [#1] SMP NOPTI
+      [  268.472922] Call Trace:
+      tainted=12416 (4096 = module ngoai cay, 8192 = module chua ky)
+  => TC18 FAIL
+
+==================================================================
+ KET QUA (bug1)
+==================================================================
+  TC01   PASS 
+  TC02   PASS 
+  TC03   PASS 
+  TC04   PASS 
+  TC05   PASS 
+  TC06   PASS 
+  TC07   PASS 
+  TC08   PASS 
+  TC09   FAIL ma thoat 1
+  TC10   PASS 
+  TC11   PASS 
+  TC11b  PASS 
+  TC12   PASS 
+  TC13   PASS 
+  TC14   FAIL xem log
+  TC15   PASS 
+  TC16   FAIL sbpipe0 rc=1, sbpipe1 rc=1
+  TC17   FAIL ma thoat 1
+  TC18   FAIL 3 dong loi
+------------------------------------------------------------------
+  14 dat, 5 khong dat

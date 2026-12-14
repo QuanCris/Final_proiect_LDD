@@ -1,0 +1,49 @@
+[  197.734373] sbpipe-test[1797273418]: [TC01] begin
+[  197.975740] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
+[  197.978911] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
+[  198.996689] sbpipe-test[1797273418]: [TC01] end
+[  199.096545] sbpipe-test[1797273418]: [TC02] begin
+[  199.411900] sbpipe-test[1797273418]: [TC02] end
+[  199.475609] sbpipe-test[1797273418]: [TC03] begin
+[  199.749581] sbpipe-test[1797273418]: [TC03] end
+[  199.813158] sbpipe-test[1797273418]: [TC04] begin
+[  200.094605] sbpipe-test[1797273418]: [TC04] end
+[  200.160157] sbpipe-test[1797273418]: [TC05] begin
+[  200.752877] sbpipe-test[1797273418]: [TC05] end
+[  200.813299] sbpipe-test[1797273418]: [TC06] begin
+[  201.404342] sbpipe-test[1797273418]: [TC06] end
+[  201.467102] sbpipe-test[1797273418]: [TC07] begin
+[  201.792309] sbpipe-test[1797273418]: [TC07] end
+[  201.855712] sbpipe-test[1797273418]: [TC08] begin
+[  202.438274] sbpipe-test[1797273418]: [TC08] end
+[  202.501746] sbpipe-test[1797273418]: [TC09] begin
+[  203.555744] sbpipe-test[1797273418]: [TC09] end
+[  203.638500] sbpipe-test[1797273418]: [TC10] begin
+[  203.950470] sbpipe-test[1797273418]: [TC10] end
+[  204.030816] sbpipe-test[1797273418]: [TC11] begin
+[  205.744108] sbpipe-test[1797273418]: [TC11] end
+[  205.804820] sbpipe-test[1797273418]: [TC12] begin
+[  206.083614] sbpipe-test[1797273418]: [TC12] end
+[  206.145468] sbpipe-test[1797273418]: [TC13] begin
+[  206.843568] sbpipe-test[1797273418]: [TC13] end
+[  206.905735] sbpipe-test[1797273418]: [TC11b] begin
+[  208.538137] sbpipe-test[1797273418]: [TC11b] end
+[  208.594566] sbpipe-test[1797273418]: [TC15] begin
+[  208.628280] sbpipe: unregistered 2 device(s)
+[  208.672524] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=128)
+[  208.673242] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=128)
+[  208.830122] sbpipe: unregistered 2 device(s)
+[  208.873338] sbpipe: capacity=10 out of range [64, 1048576]
+[  209.009053] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
+[  209.009473] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
+[  209.117783] sbpipe-test[1797273418]: [TC15] end
+[  209.186054] sbpipe-test[1797273418]: [TC16] begin
+[  269.616798] sbpipe-test[1797273418]: [TC16] end
+[  269.700968] sbpipe-test[1797273418]: [TC17] begin
+[  271.721500] sbpipe-test[1797273418]: [TC17] end
+[  271.803501] sbpipe-test[1797273418]: [TC14] begin
+[  272.897293] sbpipe: unregistered 2 device(s)
+[  273.055722] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
+[  273.057294] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
+[  273.081077] sbpipe: unregistered 2 device(s)
+[  273.201402] sbpipe-test[1797273418]: [TC14] end
