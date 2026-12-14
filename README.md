@@ -90,7 +90,7 @@ sudo STRESS_SECONDS=120 ./run_tests.sh # kéo dài stress test (mặc định 60
 ```
 
 Script biên dịch lại driver và test (kiểm tra 0 cảnh báo), nạp module, chạy lần lượt TC01–TC18,
-ghi dấu `sbpipe-test: [TCxx] begin/end` vào kernel log và coi bất kỳ dòng `Oops`, `BUG:`,
+ghi dấu `sbpipe-test[RUN_ID]: [TCxx] begin/end` vào kernel log và coi bất kỳ dòng `Oops`, `BUG:`,
 `WARNING:`, `scheduling while atomic`, `blocked for more than`… xuất hiện trong lúc chạy một test
 là test đó không đạt. Kết quả ghi vào `logs/correct/`:
 
@@ -131,3 +131,13 @@ sudo ./run_tests.sh --bug 2   # read() ngủ khi vẫn giữ mutex     -> logs/b
 
 Script copy mã nguồn sang `build/bugN/`, biên dịch với `SBPIPE_BUG=N` rồi chạy cùng bộ test. Cả hai
 lần chạy đều có test không đạt và trả mã thoát khác 0 (chi tiết trong `logs/bug1`, `logs/bug2`).
+
+## Kết quả lần chạy chính thức
+
+Máy ảo QEMU (TCG đa luồng, 4 vCPU), Ubuntu 26.04.1 LTS, kernel `7.0.0-48-generic`:
+
+| Driver | Đạt | Test không đạt | Mã thoát |
+|---|---|---|---|
+| chuẩn | 19/19 | – | 0 |
+| `--bug 1` | 14/19 | TC09, TC14, TC16, TC17, TC18 | 1 |
+| `--bug 2` | 12/19 | TC05, TC06, TC11, TC11b, TC14, TC16, TC17 | 1 |
