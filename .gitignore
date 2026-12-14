@@ -1,0 +1,25 @@
+# san pham bien dich kernel module
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+.*.cmd
+.module-common.o
+Module.symvers
+modules.order
+.tmp_versions/
+
+# chuong trinh test
+tests/func_test
+tests/stress_test
+
+# ban loi duoc run_tests.sh sinh ra
+build/
+
+# file may ao
+vm/*.img
+vm/*.qcow2
+vm/id_vm*
+vm/seed/
+vm/console.log
