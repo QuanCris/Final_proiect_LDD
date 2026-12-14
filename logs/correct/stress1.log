@@ -1,18 +1,18 @@
 [TC16b] stress /dev/sbpipe1: 4 writer, 4 reader, 60 s, record 64 byte
-    t= 10s  written=    670716  read=    670720 records
-    t= 20s  written=   1323789  read=   1323789 records
-    t= 30s  written=   1916506  read=   1916426 records
-    t= 40s  written=   2530869  read=   2530806 records
-    t= 50s  written=   3041654  read=   3041655 records
-    t= 60s  written=   3669339  read=   3669343 records
-    writer 0:     892224 records, short=0
-    writer 1:     943733 records, short=0
-    writer 2:     918168 records, short=0
-    writer 3:     915361 records, short=0
-    reader 0:     934741 records,     59823424 bytes, eof=1
-    reader 1:     905546 records,     57954944 bytes, eof=1
-    reader 2:     915217 records,     58573888 bytes, eof=1
-    reader 3:     913982 records,     58494848 bytes, eof=1
-    total written=3669486 records (234847104 bytes), total read=3669486 records (234847104 bytes)
+    t= 10s  written=    509703  read=    509706 records
+    t= 20s  written=    976627  read=    976563 records
+    t= 30s  written=   1389538  read=   1389542 records
+    t= 40s  written=   1756254  read=   1756256 records
+    t= 50s  written=   2116104  read=   2116108 records
+    t= 60s  written=   2535834  read=   2535836 records
+    writer 0:     648589 records, short=0
+    writer 1:     634798 records, short=0
+    writer 2:     620726 records, short=0
+    writer 3:     631754 records, short=0
+    reader 0:     634472 records,     40606208 bytes, eof=1
+    reader 1:     624513 records,     39968832 bytes, eof=1
+    reader 2:     634330 records,     40597120 bytes, eof=1
+    reader 3:     642552 records,     41123328 bytes, eof=1
+    total written=2535867 records (162295488 bytes), total read=2535867 records (162295488 bytes)
     lost=0 duplicated=0 corrupt/mixed=0 out_of_order=0 misaligned_reads=0 short_writes=0 no_eof=0 errors=0
 [TC16b] PASS

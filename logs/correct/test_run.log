@@ -1,12 +1,12 @@
 ==================================================================
- sbpipe test suite  -  variant: correct  -  2026-12-14 18:36:58 UTC
+ sbpipe test suite  -  variant: correct  -  2026-12-14 23:15:40 UTC
 ==================================================================
 kernel   : 7.0.0-48-generic  (x86_64)
 host     : uetsys, Ubuntu 26.04.1 LTS
 cpus     : 4 (QEMU TCG CPU version 2.5+)
 compiler : gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
 stress   : 60s
-run id   : 1797273418
+run id   : 1797290140
 
 ---- build ----
 make: Entering directory '/home/student/sbpipe/driver'
@@ -33,8 +33,8 @@ warnings/errors (driver, driver W=1, tests): 0
     [ok]   0 warning khi bien dich (make, make W=1, tests)
     [ok]   vermagic = 7.0.0-48-generic khop uname -r
     [ok]   insmod sbpipe.ko
-      crw------- 1 root root 239, 0 Dec 14 18:38 /dev/sbpipe0
-      crw------- 1 root root 239, 1 Dec 14 18:38 /dev/sbpipe1
+      crw------- 1 root root 239, 0 Dec 14 23:17 /dev/sbpipe0
+      crw------- 1 root root 239, 1 Dec 14 23:17 /dev/sbpipe1
       /proc/devices: 239 sbpipe
       /sys/class/sbpipe/sbpipe0/dev = 239:0
     [ok]   sbpipe0 la char device 239:0
@@ -43,8 +43,8 @@ warnings/errors (driver, driver W=1, tests): 0
     [ok]   sbpipe1 la char device 239:1
     [ok]   sysfs dev cua sbpipe1 = 239:1
     [ok]   capacity mac dinh = 4096
-      [  197.975740] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
-      [  197.978911] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
+      [  326.530680] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
+      [  326.532029] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
   => TC01 PASS
 
 [TC02] stream_open: lseek/pread/pwrite -> ESPIPE
@@ -69,26 +69,26 @@ warnings/errors (driver, driver W=1, tests): 0
 
 [TC05] read() ngu khi rong va con writer
     sau 300 ms: read() chua tra ve, thread o trang thai S, wchan=sbpipe_read
-    write("wake") -> reader thuc day sau 0.38 ms, read = 4 "wake"
+    write("wake") -> reader thuc day sau 0.53 ms, read = 4 "wake"
 [TC05] PASS
   => TC05 PASS 
 
 [TC06] read() = 0 khi rong va khong con writer
-    (a) khong co writer: read() = 0 sau 0.05 ms
+    (a) khong co writer: read() = 0 sau 0.10 ms
     (b) writer dong khi con 4 byte: read() = 4 "tail", lan sau = 0
-    (c) reader dang ngu, writer cuoi dong -> read() = 0 sau 3.91 ms
+    (c) reader dang ngu, writer cuoi dong -> read() = 0 sau 2.23 ms
 [TC06] PASS
   => TC06 PASS 
 
 [TC07] write() luu nhieu nhat co the khi con cho
-    con 96 byte trong: write(500) (fd chan) = 96 sau 0.58 ms, khong ngu
+    con 96 byte trong: write(500) (fd chan) = 96 sau 0.10 ms, khong ngu
     doc lai 4096 byte dung noi dung
 [TC07] PASS
   => TC07 PASS 
 
 [TC08] write() ngu khi buffer day
     buffer day: write(10) chua tra ve sau 300 ms, trang thai S, wchan=sbpipe_write
-    read(100) -> writer thuc day sau 1.32 ms, write = 10
+    read(100) -> writer thuc day sau 0.43 ms, write = 10
     du lieu sau cung trong buffer la "0123456789"
 [TC08] PASS
   => TC08 PASS 
@@ -101,8 +101,8 @@ warnings/errors (driver, driver W=1, tests): 0
   => TC09 PASS 
 
 [TC10] O_NONBLOCK -> EAGAIN
-    buffer rong, con writer: read() = -1 EAGAIN sau 0.139 ms
-    buffer day: write() = -1 EAGAIN sau 0.188 ms
+    buffer rong, con writer: read() = -1 EAGAIN sau 0.537 ms
+    buffer day: write() = -1 EAGAIN sau 0.415 ms
     bat O_NONBLOCK bang fcntl(F_SETFL) tren fd dang chan: read() = EAGAIN
 [TC10] PASS
   => TC10 PASS 
@@ -118,7 +118,7 @@ warnings/errors (driver, driver W=1, tests): 0
 [TC12] con tro user loi -> EFAULT, buffer khong doi
     read() vao (void*)1, NULL, vung 4 hop le + 4 PROT_NONE: deu EFAULT; doc lai van du 8 byte "KEEPME12"
     write() tu (void*)1, vung nua hop le (8 va 200 byte): deu EFAULT; buffer chi con "KEEPME12", sau do EAGAIN
-    du lieu 60 byte vat qua bien mang, user buffer loi o nua sau: EFAULT, doc lai van du 60 byte
+    60 byte du lieu, head dich 20 byte x 205 lan (ca vong, gom cac vi tri vat qua bien mang), user buffer loi sau 30 byte: deu EFAULT, doc lai van du 60 byte
 [TC12] PASS
   => TC12 PASS 
 
@@ -127,17 +127,17 @@ warnings/errors (driver, driver W=1, tests): 0
     10 byte:     POLLIN=1  POLLOUT=1
     day:         POLLIN=1  POLLOUT=0
     day - 1:     POLLIN=1  POLLOUT=1
-    poll(POLLOUT) chan khi day, reader doc 100 byte -> tra POLLOUT sau 201.1 ms
-    poll(POLLIN) chan khi rong, writer ghi 1 byte -> tra POLLIN sau 201.5 ms
+    poll(POLLOUT) chan khi day, reader doc 100 byte -> tra POLLOUT sau 200.2 ms
+    poll(POLLIN) chan khi rong, writer ghi 1 byte -> tra POLLIN sau 200.6 ms
     rong va khong con writer: revents=POLLHUP (read() se tra 0)
 [TC13] PASS
   => TC13 PASS 
 
 [TC11b] strace: driver tra ve ERESTARTSYS khi dang ngu nhan signal
-      2842  <... read resumed>, 0x7ffe7e654e50, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
-      2843  <... read resumed>, 0x7ffe7e654e50, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
-      2844  <... write resumed>)              = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
-      2845  <... write resumed>)              = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+      2900  <... read resumed>, 0x7fffe6ca75c0, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+      2901  <... read resumed>, 0x7fffe6ca75c0, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+      2902  <... write resumed>)              = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+      2903  <... write resumed>)              = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
       so lan ERESTARTSYS trong strace: 4
   => TC11b PASS
 
@@ -161,46 +161,46 @@ warnings/errors (driver, driver W=1, tests): 0
 
 [TC16] stress 60s: sbpipe0 (4W/4R, 48 B) va sbpipe1 (4W/4R, 64 B) cung luc
 [TC16a] stress /dev/sbpipe0: 4 writer, 4 reader, 60 s, record 48 byte
-    t= 10s  written=    708037  read=    707996 records
-    t= 20s  written=   1427861  read=   1427865 records
-    t= 30s  written=   2049397  read=   2049398 records
-    t= 40s  written=   2688594  read=   2688597 records
-    t= 50s  written=   3212103  read=   3212106 records
-    t= 60s  written=   3887365  read=   3887366 records
-    writer 0:     933159 records, short=0
-    writer 1:     970948 records, short=0
-    writer 2:     987995 records, short=0
-    writer 3:     995372 records, short=0
-    reader 0:     981189 records,     47097072 bytes, eof=1
-    reader 1:     987670 records,     47408160 bytes, eof=1
-    reader 2:     943816 records,     45303168 bytes, eof=1
-    reader 3:     974799 records,     46790352 bytes, eof=1
-    total written=3887474 records (186598752 bytes), total read=3887474 records (186598752 bytes)
+    t= 10s  written=    508611  read=    508615 records
+    t= 20s  written=    991578  read=    991579 records
+    t= 30s  written=   1429826  read=   1429800 records
+    t= 40s  written=   1819924  read=   1819927 records
+    t= 50s  written=   2214662  read=   2214603 records
+    t= 60s  written=   2680070  read=   2680047 records
+    writer 0:     661308 records, short=0
+    writer 1:     677275 records, short=0
+    writer 2:     671492 records, short=0
+    writer 3:     669999 records, short=0
+    reader 0:     683216 records,     32794368 bytes, eof=1
+    reader 1:     676856 records,     32489088 bytes, eof=1
+    reader 2:     657130 records,     31542240 bytes, eof=1
+    reader 3:     662872 records,     31817856 bytes, eof=1
+    total written=2680074 records (128643552 bytes), total read=2680074 records (128643552 bytes)
     lost=0 duplicated=0 corrupt/mixed=0 out_of_order=0 misaligned_reads=0 short_writes=0 no_eof=0 errors=0
 [TC16a] PASS
 [TC16b] stress /dev/sbpipe1: 4 writer, 4 reader, 60 s, record 64 byte
-    t= 10s  written=    670716  read=    670720 records
-    t= 20s  written=   1323789  read=   1323789 records
-    t= 30s  written=   1916506  read=   1916426 records
-    t= 40s  written=   2530869  read=   2530806 records
-    t= 50s  written=   3041654  read=   3041655 records
-    t= 60s  written=   3669339  read=   3669343 records
-    writer 0:     892224 records, short=0
-    writer 1:     943733 records, short=0
-    writer 2:     918168 records, short=0
-    writer 3:     915361 records, short=0
-    reader 0:     934741 records,     59823424 bytes, eof=1
-    reader 1:     905546 records,     57954944 bytes, eof=1
-    reader 2:     915217 records,     58573888 bytes, eof=1
-    reader 3:     913982 records,     58494848 bytes, eof=1
-    total written=3669486 records (234847104 bytes), total read=3669486 records (234847104 bytes)
+    t= 10s  written=    509703  read=    509706 records
+    t= 20s  written=    976627  read=    976563 records
+    t= 30s  written=   1389538  read=   1389542 records
+    t= 40s  written=   1756254  read=   1756256 records
+    t= 50s  written=   2116104  read=   2116108 records
+    t= 60s  written=   2535834  read=   2535836 records
+    writer 0:     648589 records, short=0
+    writer 1:     634798 records, short=0
+    writer 2:     620726 records, short=0
+    writer 3:     631754 records, short=0
+    reader 0:     634472 records,     40606208 bytes, eof=1
+    reader 1:     624513 records,     39968832 bytes, eof=1
+    reader 2:     634330 records,     40597120 bytes, eof=1
+    reader 3:     642552 records,     41123328 bytes, eof=1
+    total written=2535867 records (162295488 bytes), total read=2535867 records (162295488 bytes)
     lost=0 duplicated=0 corrupt/mixed=0 out_of_order=0 misaligned_reads=0 short_writes=0 no_eof=0 errors=0
 [TC16b] PASS
   => TC16 PASS 
 
 [TC17] khong ngu khi giu lock phia danh thuc can
-    (a) 20 lan: reader dang ngu, write(1) xong toi da sau 0.79 ms
-    (b) ping-pong 5000 vong qua sbpipe0 -> sbpipe1 bang fd chan: xong sau 603 ms
+    (a) 20 lan: reader dang ngu, write(1) xong toi da sau 0.11 ms
+    (b) ping-pong 5000 vong qua sbpipe0 -> sbpipe1 bang fd chan: xong sau 1286 ms
 [TC17] PASS
   => TC17 PASS 
 
@@ -209,10 +209,11 @@ warnings/errors (driver, driver W=1, tests): 0
       rmmod -> rc=1: rmmod: ERROR: Module sbpipe is in use
     [ok]   rmmod bi tu choi khi con fd mo
     [ok]   module van con nap
-      pid 2959 giu fd ghi /dev/sbpipe1; cat (pid 2961) dang ngu trong read(): state=S wchan=sbpipe_read
+      pid 3033 giu fd ghi /dev/sbpipe1; cat (pid 3035) dang ngu trong read(): state=S wchan=sbpipe_read
       rmmod -> rc=1: rmmod: ERROR: Module sbpipe is in use
     [ok]   rmmod bi tu choi khi reader dang ngu
-      writer dong: cat nhan EOF va thoat voi ma 0
+      writer cuoi dong: cat thoat voi ma 0
+    [ok]   cat nhan EOF va thoat binh thuong (ma 0)
     [ok]   rmmod thanh cong sau khi dong het file
     [ok]   khong con /dev/sbpipe*, /sys/class/sbpipe, /sys/module/sbpipe, major
     [ok]   nap/go lai lan nua van sach
