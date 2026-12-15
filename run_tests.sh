@@ -208,11 +208,17 @@ if command -v strace >/dev/null; then
 	timeout -s KILL "$FUNC_TIMEOUT" strace -f -qq -e trace=read,write \
 		-e signal=SIGUSR1 -o "$OUT/tc11.strace" "$FUNC" TC11 >/dev/null
 	rc=$?
+	sleep 0.2
 	kmark "[TC11b] end"
 	grep -E 'ERESTARTSYS' "$OUT/tc11.strace" | head -4 | sed 's/^/      /'
 	n=$(grep -c 'ERESTARTSYS' "$OUT/tc11.strace")
 	echo "      so lan ERESTARTSYS trong strace: $n"
-	if [ $rc -eq 0 ] && [ "$n" -ge 4 ]; then
+	bad=$(klog_bad "[TC11b] begin" "[TC11b] end")
+	if [ -n "$bad" ]; then
+		echo "    dmesg trong luc chay TC11b co loi:"
+		echo "$bad" | sed 's/^/      /'
+		record TC11b FAIL "dmesg co loi/khong kiem tra duoc"
+	elif [ $rc -eq 0 ] && [ "$n" -ge 4 ]; then
 		record TC11b PASS ""
 	else
 		record TC11b FAIL "rc=$rc, ERESTARTSYS=$n"

@@ -77,9 +77,11 @@ cat /sys/module/sbpipe/parameters/capacity
 
 sudo chmod 666 /dev/sbpipe0
 exec 3>/dev/sbpipe0                          # mở writer trước, nếu không cat nhận EOF ngay
-cat /dev/sbpipe0 &                           # reader ngủ chờ dữ liệu
+cat /dev/sbpipe0 3>&- &                      # reader ngủ chờ dữ liệu (đóng fd 3 trong cat,
+reader=$!                                    #  để cat không tự giữ một writer)
 echo hello >&3                               # reader in "hello"
 exec 3>&-                                    # writer cuối đóng -> cat nhận EOF và thoát
+wait "$reader"
 sudo rmmod sbpipe
 ```
 
@@ -141,4 +143,4 @@ Máy ảo QEMU (TCG đa luồng, 4 vCPU), Ubuntu 26.04.1 LTS, kernel `7.0.0-48-g
 |---|---|---|---|
 | chuẩn | 19/19 | – | 0 |
 | `--bug 1` | 14/19 | TC09, TC14, TC16, TC17, TC18 | 1 |
-| `--bug 2` | 12/19 | TC05, TC06, TC11, TC11b, TC14, TC16, TC17 | 1 |
+| `--bug 2` | 11/19 | TC05, TC06, TC09, TC11, TC11b, TC14, TC16, TC17 | 1 |
