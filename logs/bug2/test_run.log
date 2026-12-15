@@ -1,12 +1,12 @@
 ==================================================================
- sbpipe test suite  -  variant: bug2  -  2026-12-14 23:07:19 UTC
+ sbpipe test suite  -  variant: bug2  -  2026-12-15 00:27:44 UTC
 ==================================================================
 kernel   : 7.0.0-48-generic  (x86_64)
 host     : uetsys, Ubuntu 26.04.1 LTS
 cpus     : 4 (QEMU TCG CPU version 2.5+)
 compiler : gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
 stress   : 60s
-run id   : 1797289639
+run id   : 1797294464
 
 ---- build ----
 make: Entering directory '/home/student/sbpipe/build/bug2'
@@ -33,8 +33,8 @@ warnings/errors (driver, driver W=1, tests): 0
     [ok]   0 warning khi bien dich (make, make W=1, tests)
     [ok]   vermagic = 7.0.0-48-generic khop uname -r
     [ok]   insmod sbpipe.ko
-      crw------- 1 root root 239, 0 Dec 14 23:08 /dev/sbpipe0
-      crw------- 1 root root 239, 1 Dec 14 23:08 /dev/sbpipe1
+      crw------- 1 root root 239, 0 Dec 15 00:30 /dev/sbpipe0
+      crw------- 1 root root 239, 1 Dec 15 00:30 /dev/sbpipe1
       /proc/devices: 239 sbpipe
       /sys/class/sbpipe/sbpipe0/dev = 239:0
     [ok]   sbpipe0 la char device 239:0
@@ -43,8 +43,8 @@ warnings/errors (driver, driver W=1, tests): 0
     [ok]   sbpipe1 la char device 239:1
     [ok]   sysfs dev cua sbpipe1 = 239:1
     [ok]   capacity mac dinh = 4096
-      [  160.516311] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
-      [  160.517749] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
+      [  329.421936] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
+      [  329.423161] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
   => TC01 PASS
 
 [TC02] stream_open: lseek/pread/pwrite -> ESPIPE
@@ -74,7 +74,7 @@ warnings/errors (driver, driver W=1, tests): 0
   => TC05 FAIL ma thoat 1
 
 [TC06] read() = 0 khi rong va khong con writer
-    (a) khong co writer: read() = 0 sau 0.05 ms
+    (a) khong co writer: read() = 0 sau 0.57 ms
     (b) writer dong khi con 4 byte: read() = 4 "tail", lan sau = 0
     FAIL at line 317: op_wait(&o, 2000) (errno=0 Success)
     reader not woken by last close
@@ -82,14 +82,14 @@ warnings/errors (driver, driver W=1, tests): 0
   => TC06 FAIL ma thoat 1
 
 [TC07] write() luu nhieu nhat co the khi con cho
-    con 96 byte trong: write(500) (fd chan) = 96 sau 0.05 ms, khong ngu
+    con 96 byte trong: write(500) (fd chan) = 96 sau 0.15 ms, khong ngu
     doc lai 4096 byte dung noi dung
 [TC07] PASS
   => TC07 PASS 
 
 [TC08] write() ngu khi buffer day
     buffer day: write(10) chua tra ve sau 300 ms, trang thai S, wchan=sbpipe_write
-    read(100) -> writer thuc day sau 0.56 ms, write = 10
+    read(100) -> writer thuc day sau 1.69 ms, write = 10
     du lieu sau cung trong buffer la "0123456789"
 [TC08] PASS
   => TC08 PASS 
@@ -97,13 +97,13 @@ warnings/errors (driver, driver W=1, tests): 0
 [TC09] write() <= 64 byte nguyen khoi, khong xen ke
     (a) con 30 byte: write(64), write(31) voi O_NONBLOCK = EAGAIN, khong ghi mot phan
         write(64) chan: van ngu khi con 63 byte, ghi ca khoi khi du 64 byte
-    (b) 8 writer x 3000 ban ghi (8..64 byte), 1 reader: doc 24000 ban ghi, hong/xen ke=0, write tra thieu=0, du=0 byte
-[TC09] PASS
-  => TC09 PASS 
+    test bi treo qua 30 s (deadlock/lost wake-up?)
+[TC09] FAIL
+  => TC09 FAIL ma thoat 1
 
 [TC10] O_NONBLOCK -> EAGAIN
-    buffer rong, con writer: read() = -1 EAGAIN sau 0.082 ms
-    buffer day: write() = -1 EAGAIN sau 0.061 ms
+    buffer rong, con writer: read() = -1 EAGAIN sau 1.137 ms
+    buffer day: write() = -1 EAGAIN sau 0.134 ms
     bat O_NONBLOCK bang fcntl(F_SETFL) tren fd dang chan: read() = EAGAIN
 [TC10] PASS
   => TC10 PASS 
@@ -126,16 +126,16 @@ warnings/errors (driver, driver W=1, tests): 0
     10 byte:     POLLIN=1  POLLOUT=1
     day:         POLLIN=1  POLLOUT=0
     day - 1:     POLLIN=1  POLLOUT=1
-    poll(POLLOUT) chan khi day, reader doc 100 byte -> tra POLLOUT sau 202.0 ms
-    poll(POLLIN) chan khi rong, writer ghi 1 byte -> tra POLLIN sau 200.7 ms
+    poll(POLLOUT) chan khi day, reader doc 100 byte -> tra POLLOUT sau 201.5 ms
+    poll(POLLIN) chan khi rong, writer ghi 1 byte -> tra POLLIN sau 205.4 ms
     rong va khong con writer: revents=POLLHUP (read() se tra 0)
 [TC13] PASS
   => TC13 PASS 
 
 [TC11b] strace: driver tra ve ERESTARTSYS khi dang ngu nhan signal
-      2480  <... read resumed>, 0x7ffd4433e4c0, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
-      2481  <... read resumed>, 0x7ffd4433e4c0, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
-      2479  write(3, "ok", 2)                 = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+      2498  <... read resumed>, 0x7ffee4190330, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+      2499  <... read resumed>, 0x7ffee4190330, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+      2497  write(3, "ok", 2)                 = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
       so lan ERESTARTSYS trong strace: 3
   => TC11b FAIL
 
@@ -189,7 +189,7 @@ warnings/errors (driver, driver W=1, tests): 0
       rmmod -> rc=1: rmmod: ERROR: Module sbpipe is in use
     [ok]   rmmod bi tu choi khi con fd mo
     [ok]   module van con nap
-      pid 2579 giu fd ghi /dev/sbpipe1; cat (pid 2581) dang ngu trong read(): state=S wchan=sbpipe_read
+      pid 2595 giu fd ghi /dev/sbpipe1; cat (pid 2597) dang ngu trong read(): state=S wchan=sbpipe_read
       rmmod -> rc=1: rmmod: ERROR: Module sbpipe is in use
     [ok]   rmmod bi tu choi khi reader dang ngu
       cat khong nhan EOF sau 5 s khi writer cuoi dong
@@ -202,7 +202,7 @@ warnings/errors (driver, driver W=1, tests): 0
   => TC14 FAIL
 
 [TC18] dmesg toan bo lan chay khong co Oops/BUG/WARNING
-      so dong kernel log trong lan chay: 55, dong loi: 0
+      so dong kernel log trong lan chay: 67, dong loi: 0
       tainted=12288 (4096 = module ngoai cay, 8192 = module chua ky)
   => TC18 PASS
 
@@ -217,7 +217,7 @@ warnings/errors (driver, driver W=1, tests): 0
   TC06   FAIL ma thoat 1
   TC07   PASS 
   TC08   PASS 
-  TC09   PASS 
+  TC09   FAIL ma thoat 1
   TC10   PASS 
   TC11   FAIL ma thoat 1
   TC11b  FAIL rc=1, ERESTARTSYS=3
@@ -229,4 +229,4 @@ warnings/errors (driver, driver W=1, tests): 0
   TC17   FAIL ma thoat 1
   TC18   PASS 
 ------------------------------------------------------------------
-  12 dat, 7 khong dat
+  11 dat, 8 khong dat

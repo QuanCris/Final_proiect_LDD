@@ -1,19 +1,19 @@
-2479  read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0 \250\2\0\0\0\0\0"..., 832) = 832
-2479  read(3, "4096\n", 4096)           = 5
-2479  write(1, "[TC11] signal khi dang ngu -> ER"..., 42) = 42
-2479  read(3, "", 4096)                 = 0
-2479  read(3, "", 4096)                 = 0
-2480  read(5 <unfinished ...>
-2479  read(7, "2480 (func_test) S 2477 2476 167"..., 1024) = 310
-2480  <... read resumed>, 0x7ffd4433e4c0, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
-2480  --- SIGUSR1 {si_signo=SIGUSR1, si_code=SI_TKILL, si_pid=2479, si_uid=0} ---
-2479  write(1, "    read ngu + SIGUSR1 (khong SA"..., 61) = 61
-2481  read(5 <unfinished ...>
-2479  read(7, "2481 (func_test) S 2477 2476 167"..., 1024) = 310
-2481  <... read resumed>, 0x7ffd4433e4c0, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
-2481  --- SIGUSR1 {si_signo=SIGUSR1, si_code=SI_TKILL, si_pid=2479, si_uid=0} ---
-2481  read(5 <unfinished ...>
-2479  read(7, "2481 (func_test) S 2477 2476 167"..., 1024) = 310
-2479  write(3, "ok", 2)                 = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
-2479  write(1, "    test bi treo qua 30 s (deadl"..., 63) = 63
-2481  <... read resumed> <unfinished ...>) = ?
+2497  read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0 \250\2\0\0\0\0\0"..., 832) = 832
+2497  read(3, "4096\n", 4096)           = 5
+2497  write(1, "[TC11] signal khi dang ngu -> ER"..., 42) = 42
+2497  read(3, "", 4096)                 = 0
+2497  read(3, "", 4096)                 = 0
+2498  read(5 <unfinished ...>
+2497  read(7, "2498 (func_test) S 2495 2494 167"..., 1024) = 310
+2498  <... read resumed>, 0x7ffee4190330, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+2498  --- SIGUSR1 {si_signo=SIGUSR1, si_code=SI_TKILL, si_pid=2497, si_uid=0} ---
+2497  write(1, "    read ngu + SIGUSR1 (khong SA"..., 61) = 61
+2499  read(5 <unfinished ...>
+2497  read(7, "2499 (func_test) S 2495 2494 167"..., 1024) = 310
+2499  <... read resumed>, 0x7ffee4190330, 32) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+2499  --- SIGUSR1 {si_signo=SIGUSR1, si_code=SI_TKILL, si_pid=2497, si_uid=0} ---
+2499  read(5 <unfinished ...>
+2497  read(7, "2499 (func_test) S 2495 2494 167"..., 1024) = 310
+2497  write(3, "ok", 2)                 = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+2497  write(1, "    test bi treo qua 30 s (deadl"..., 63) = 63
+2499  <... read resumed> <unfinished ...>) = ?

@@ -1,55 +1,67 @@
-[  160.367472] sbpipe-test[1797289639]: [TC01] begin
-[  160.508132] sbpipe: loading out-of-tree module taints kernel.
-[  160.508666] sbpipe: module verification failed: signature and/or required key missing - tainting kernel
-[  160.516311] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
-[  160.517749] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
-[  160.517812] sbpipe: built with SBPIPE_BUG=2 (test-only faulty driver)
-[  161.176951] sbpipe-test[1797289639]: [TC01] end
-[  161.397431] sbpipe-test[1797289639]: [TC02] begin
-[  161.695572] sbpipe-test[1797289639]: [TC02] end
-[  161.871963] sbpipe-test[1797289639]: [TC03] begin
-[  162.149428] sbpipe-test[1797289639]: [TC03] end
-[  162.312573] sbpipe-test[1797289639]: [TC04] begin
-[  162.583286] sbpipe-test[1797289639]: [TC04] end
-[  162.747960] sbpipe-test[1797289639]: [TC05] begin
-[  193.046054] sbpipe-test[1797289639]: [TC05] end
-[  193.212595] sbpipe-test[1797289639]: [TC06] begin
-[  195.795464] sbpipe-test[1797289639]: [TC06] end
-[  195.960603] sbpipe-test[1797289639]: [TC07] begin
-[  196.226801] sbpipe-test[1797289639]: [TC07] end
-[  196.389750] sbpipe-test[1797289639]: [TC08] begin
-[  197.083707] sbpipe-test[1797289639]: [TC08] end
-[  197.385910] sbpipe-test[1797289639]: [TC09] begin
-[  198.474673] sbpipe-test[1797289639]: [TC09] end
-[  198.639715] sbpipe-test[1797289639]: [TC10] begin
-[  198.915794] sbpipe-test[1797289639]: [TC10] end
-[  199.084502] sbpipe-test[1797289639]: [TC11] begin
-[  229.370321] sbpipe-test[1797289639]: [TC11] end
-[  229.533034] sbpipe-test[1797289639]: [TC12] begin
-[  229.804075] sbpipe-test[1797289639]: [TC12] end
-[  229.962424] sbpipe-test[1797289639]: [TC13] begin
-[  230.638937] sbpipe-test[1797289639]: [TC13] end
-[  230.804230] sbpipe-test[1797289639]: [TC11b] begin
-[  260.940839] sbpipe-test[1797289639]: [TC11b] end
-[  260.993798] sbpipe-test[1797289639]: [TC15] begin
-[  261.026664] sbpipe: unregistered 2 device(s)
-[  261.097981] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=128)
-[  261.098902] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=128)
-[  261.098943] sbpipe: built with SBPIPE_BUG=2 (test-only faulty driver)
-[  261.245157] sbpipe: unregistered 2 device(s)
-[  261.286634] sbpipe: capacity=10 out of range [64, 1048576]
-[  261.425274] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
-[  261.425751] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
-[  261.425797] sbpipe: built with SBPIPE_BUG=2 (test-only faulty driver)
-[  261.531928] sbpipe-test[1797289639]: [TC15] end
-[  261.701933] sbpipe-test[1797289639]: [TC16] begin
-[  355.061616] sbpipe-test[1797289639]: [TC16] end
-[  355.227240] sbpipe-test[1797289639]: [TC17] begin
-[  356.563171] sbpipe-test[1797289639]: [TC17] end
-[  356.729203] sbpipe-test[1797289639]: [TC14] begin
-[  364.643952] sbpipe: unregistered 2 device(s)
-[  364.781602] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
-[  364.782077] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
-[  364.782116] sbpipe: built with SBPIPE_BUG=2 (test-only faulty driver)
-[  364.803855] sbpipe: unregistered 2 device(s)
-[  364.897024] sbpipe-test[1797289639]: [TC14] end
+[  328.953257] sbpipe-test[1797294464]: [TC01] begin
+[  329.365526] sbpipe: loading out-of-tree module taints kernel.
+[  329.367205] sbpipe: module verification failed: signature and/or required key missing - tainting kernel
+[  329.421936] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
+[  329.423161] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
+[  329.423232] sbpipe: built with SBPIPE_BUG=2 (test-only faulty driver)
+[  330.907576] sbpipe-test[1797294464]: [TC01] end
+[  331.328087] sbpipe-test[1797294464]: [TC02] begin
+[  331.704895] sbpipe-test[1797294464]: [TC02] end
+[  332.168116] sbpipe-test[1797294464]: [TC03] begin
+[  332.515472] sbpipe-test[1797294464]: [TC03] end
+[  332.964056] sbpipe-test[1797294464]: [TC04] begin
+[  333.363372] sbpipe-test[1797294464]: [TC04] end
+[  333.895027] sbpipe-test[1797294464]: [TC05] begin
+[  334.594983] clocksource: timekeeping watchdog on CPU2: Marking clocksource 'tsc' as unstable because the skew is too large:
+[  334.595862] clocksource:                       'hpet' wd_nsec: 470756120 wd_now: c5638f53 wd_last: c2953e37 mask: ffffffff
+[  334.595986] clocksource:                       'tsc' cs_nsec: 504115099 cs_now: 1700803ceaa cs_last: 16fae05260e mask: ffffffffffffffff
+[  334.596186] clocksource:                       Clocksource 'tsc' skewed 33358979 ns (33 ms) over watchdog 'hpet' interval of 470756120 ns (470 ms)
+[  334.596409] clocksource:                       'tsc' is current clocksource.
+[  334.597008] tsc: Marking TSC unstable due to clocksource watchdog
+[  334.598041] TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+[  334.598219] sched_clock: Marking unstable (333696276781, 901457785)<-(334802276123, -204530489)
+[  334.624565] clocksource: Checking clocksource tsc synchronization from CPU 1 to CPUs 0,2-3.
+[  334.628148] clocksource:         CPU 1 check durations 310611ns - 485892ns for clocksource tsc.
+[  334.633315] clocksource: Switched to clocksource hpet
+[  364.300425] sbpipe-test[1797294464]: [TC05] end
+[  364.802236] sbpipe-test[1797294464]: [TC06] begin
+[  367.541491] sbpipe-test[1797294464]: [TC06] end
+[  368.070436] sbpipe-test[1797294464]: [TC07] begin
+[  368.488058] sbpipe-test[1797294464]: [TC07] end
+[  368.967178] sbpipe-test[1797294464]: [TC08] begin
+[  369.695326] sbpipe-test[1797294464]: [TC08] end
+[  370.167456] sbpipe-test[1797294464]: [TC09] begin
+[  400.553523] sbpipe-test[1797294464]: [TC09] end
+[  401.063131] sbpipe-test[1797294464]: [TC10] begin
+[  401.451525] sbpipe-test[1797294464]: [TC10] end
+[  401.963283] sbpipe-test[1797294464]: [TC11] begin
+[  421.874192] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+[  432.362216] sbpipe-test[1797294464]: [TC11] end
+[  432.891431] sbpipe-test[1797294464]: [TC12] begin
+[  433.299572] sbpipe-test[1797294464]: [TC12] end
+[  433.899963] sbpipe-test[1797294464]: [TC13] begin
+[  434.798500] sbpipe-test[1797294464]: [TC13] end
+[  435.294423] sbpipe-test[1797294464]: [TC11b] begin
+[  465.959173] sbpipe-test[1797294464]: [TC11b] end
+[  466.726985] sbpipe-test[1797294464]: [TC15] begin
+[  466.799926] sbpipe: unregistered 2 device(s)
+[  466.918337] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=128)
+[  466.924059] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=128)
+[  466.924143] sbpipe: built with SBPIPE_BUG=2 (test-only faulty driver)
+[  467.354431] sbpipe: unregistered 2 device(s)
+[  467.462727] sbpipe: capacity=10 out of range [64, 1048576]
+[  467.797095] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
+[  467.800923] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
+[  467.801031] sbpipe: built with SBPIPE_BUG=2 (test-only faulty driver)
+[  468.069112] sbpipe-test[1797294464]: [TC15] end
+[  468.479452] sbpipe-test[1797294464]: [TC16] begin
+[  562.015121] sbpipe-test[1797294464]: [TC16] end
+[  562.567487] sbpipe-test[1797294464]: [TC17] begin
+[  563.989976] sbpipe-test[1797294464]: [TC17] end
+[  564.557077] sbpipe-test[1797294464]: [TC14] begin
+[  575.542281] sbpipe: unregistered 2 device(s)
+[  575.894365] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
+[  575.898371] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
+[  575.898506] sbpipe: built with SBPIPE_BUG=2 (test-only faulty driver)
+[  575.959094] sbpipe: unregistered 2 device(s)
+[  576.225461] sbpipe-test[1797294464]: [TC14] end

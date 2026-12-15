@@ -1,18 +1,18 @@
 [TC16a] stress /dev/sbpipe0: 4 writer, 4 reader, 60 s, record 48 byte
-    t= 10s  written=   2237035  read=   3080038 records
-    t= 20s  written=   4224267  read=   5806874 records
-    t= 30s  written=   6224082  read=   8636434 records
-    t= 40s  written=   8010314  read=  11187193 records
-    t= 50s  written=   9930660  read=  13958405 records
-    t= 60s  written=  11931785  read=  16652484 records
-    writer 0:    2987996 records, short=0
-    writer 1:    3024682 records, short=0
-    writer 2:    2977635 records, short=0
-    writer 3:    2941567 records, short=0
-    reader 0:    7806448 records,   1284160848 bytes, eof=0
-    reader 1:    7562769 records,   1269716304 bytes, eof=0
-    reader 2:    7482801 records,   1255103568 bytes, eof=0
-    reader 3:    6725317 records,   1107561792 bytes, eof=0
-    total written=11931880 records (572730240 bytes), total read=29577335 records (4916542512 bytes)
-    lost=5969056 duplicated=23614511 corrupt/mixed=72850634 out_of_order=2008790 misaligned_reads=0 short_writes=0 no_eof=4 errors=0
+    t= 10s  written=   2460113  read=   3694596 records
+    t= 20s  written=   4673490  read=   7022248 records
+    t= 30s  written=   6927214  read=  10153084 records
+    t= 40s  written=   9215406  read=  13241547 records
+    t= 50s  written=  11466933  read=  16303690 records
+    t= 60s  written=  13254715  read=  18707854 records
+    writer 0:    3346754 records, short=0
+    writer 1:    3244455 records, short=0
+    writer 2:    3341168 records, short=0
+    writer 3:    3322533 records, short=0
+    reader 0:    6722612 records,   1379736912 bytes, eof=0
+    reader 1:    6285852 records,   1327492512 bytes, eof=0
+    reader 2:    6401362 records,   1312444128 bytes, eof=0
+    reader 3:    6715504 records,   1367718336 bytes, eof=0
+    total written=13254910 records (636235680 bytes), total read=26125330 records (5387391888 bytes)
+    lost=6366184 duplicated=19236604 corrupt/mixed=86112001 out_of_order=2501512 misaligned_reads=0 short_writes=0 no_eof=4 errors=0
 [TC16a] FAIL

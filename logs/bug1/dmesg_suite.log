@@ -1,119 +1,115 @@
-[  164.079460] sbpipe-test[1797289354]: [TC01] begin
-[  164.223165] sbpipe: loading out-of-tree module taints kernel.
-[  164.223551] sbpipe: module verification failed: signature and/or required key missing - tainting kernel
-[  164.242906] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
-[  164.243616] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
-[  164.243664] sbpipe: built with SBPIPE_BUG=1 (test-only faulty driver)
-[  164.923808] sbpipe-test[1797289354]: [TC01] end
-[  165.131457] sbpipe-test[1797289354]: [TC02] begin
-[  165.433848] sbpipe-test[1797289354]: [TC02] end
-[  165.597739] sbpipe-test[1797289354]: [TC03] begin
-[  165.874380] sbpipe-test[1797289354]: [TC03] end
-[  166.032502] sbpipe-test[1797289354]: [TC04] begin
-[  166.312440] sbpipe-test[1797289354]: [TC04] end
-[  166.481445] sbpipe-test[1797289354]: [TC05] begin
-[  167.067322] sbpipe-test[1797289354]: [TC05] end
-[  167.230375] sbpipe-test[1797289354]: [TC06] begin
-[  167.821321] sbpipe-test[1797289354]: [TC06] end
-[  167.986303] sbpipe-test[1797289354]: [TC07] begin
-[  168.258337] sbpipe-test[1797289354]: [TC07] end
-[  168.422197] sbpipe-test[1797289354]: [TC08] begin
-[  169.002064] sbpipe-test[1797289354]: [TC08] end
-[  169.184311] sbpipe-test[1797289354]: [TC09] begin
-[  169.998168] sbpipe-test[1797289354]: [TC09] end
-[  170.163453] sbpipe-test[1797289354]: [TC10] begin
-[  170.430788] sbpipe-test[1797289354]: [TC10] end
-[  170.593205] sbpipe-test[1797289354]: [TC11] begin
-[  172.306184] sbpipe-test[1797289354]: [TC11] end
-[  172.477381] sbpipe-test[1797289354]: [TC12] begin
-[  172.753756] sbpipe-test[1797289354]: [TC12] end
-[  172.920435] sbpipe-test[1797289354]: [TC13] begin
-[  173.604992] sbpipe-test[1797289354]: [TC13] end
-[  173.767028] sbpipe-test[1797289354]: [TC11b] begin
-[  175.376091] sbpipe-test[1797289354]: [TC11b] end
-[  175.422753] sbpipe-test[1797289354]: [TC15] begin
-[  175.452772] sbpipe: unregistered 2 device(s)
-[  175.501210] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=128)
-[  175.501968] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=128)
-[  175.502021] sbpipe: built with SBPIPE_BUG=1 (test-only faulty driver)
-[  175.640840] sbpipe: unregistered 2 device(s)
-[  175.683264] sbpipe: capacity=10 out of range [64, 1048576]
-[  175.807738] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
-[  175.808385] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
-[  175.808428] sbpipe: built with SBPIPE_BUG=1 (test-only faulty driver)
-[  175.902556] sbpipe-test[1797289354]: [TC15] end
-[  176.069871] sbpipe-test[1797289354]: [TC16] begin
-[  259.475889] sbpipe-test[1797289354]: [TC16] end
-[  259.664496] sbpipe-test[1797289354]: [TC17] begin
-[  259.982763] sbpipe-test[1797289354]: [TC17] end
-[  260.149105] sbpipe-test[1797289354]: [TC14] begin
-[  260.578571] usercopy: Kernel memory exposure attempt detected from SLUB object 'kmalloc-rnd-03-4k' (offset 0, size 61504)!
-[  260.579655] ------------[ cut here ]------------
-[  260.579776] kernel BUG at mm/usercopy.c:102!
-[  260.582183] Oops: invalid opcode: 0000 [#1] SMP NOPTI
-[  260.583991] CPU: 1 UID: 0 PID: 2591 Comm: cat Tainted: G           OE       7.0.0-48-generic #48-Ubuntu PREEMPT(lazy) 
-[  260.584719] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
-[  260.585042] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
-[  260.586014] RIP: 0010:usercopy_abort+0x7a/0x7c
-[  260.587015] Code: 48 c7 c6 2a e5 de 8f eb 0e 48 c7 c7 3a 71 e1 8f 48 c7 c6 db 03 de 8f 52 48 89 fa 48 c7 c7 90 1a d1 8f 50 41 52 e8 56 e4 fc ff <0f> 0b 0f b6 d1 be 00 10 00 00 48 c7 c7 c0 96 aa 90 48 89 45 e0 e8
-[  260.588348] RSP: 0018:ff85bd06c26f7c10 EFLAGS: 00010246
-[  260.589531] RAX: 000000000000006e RBX: ff334c384c440000 RCX: 0000000000000000
-[  260.590128] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
-[  260.591612] RBP: ff85bd06c26f7c28 R08: 0000000000000000 R09: 0000000000000000
-[  260.592237] R10: 0000000000000000 R11: 0000000000000000 R12: 000000000000f040
-[  260.592831] R13: ff334c384c44f040 R14: 0000000000000001 R15: 00007ffca19521a8
-[  260.593469] FS:  00007c6563260080(0000) GS:ff334c392aa76000(0000) knlGS:0000000000000000
-[  260.594133] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[  260.594686] CR2: 00007ffca19521a8 CR3: 0000000106ee4000 CR4: 0000000000751ef0
-[  260.595322] PKRU: 55555554
-[  260.595678] Call Trace:
-[  260.596224]  <TASK>
-[  260.596993]  __check_heap_object+0xf1/0x130
-[  260.597637]  ? aa_file_perm+0x1ad/0x3b0
-[  260.598188]  ? __virt_addr_valid+0x98/0x130
-[  260.598663]  check_heap_object+0x146/0x1c0
-[  260.599294]  __check_object_size+0x86/0xf0
-[  260.600217]  sbpipe_read+0x1b4/0x270 [sbpipe]
-[  260.600899]  ? security_file_permission+0x77/0x170
-[  260.601568]  ? rw_verify_area+0x57/0x180
-[  260.602002]  vfs_read+0xbf/0x3a0
-[  260.602305]  ? handle_pte_fault+0x1cb/0x1f0
-[  260.602803]  ? __handle_mm_fault+0x493/0x720
-[  260.603182]  ksys_read+0xc6/0xf0
-[  260.603483]  __x64_sys_read+0x19/0x30
-[  260.603745]  x64_sys_call+0x1ff1/0x2390
-[  260.604127]  do_syscall_64+0x105/0x580
-[  260.604816]  ? handle_mm_fault+0x1be/0x2e0
-[  260.605294]  ? arch_exit_to_user_mode_prepare.isra.0+0xd/0x100
-[  260.605885]  ? irqentry_exit+0x97/0x6f0
-[  260.606546]  ? exc_page_fault+0x94/0x1e0
-[  260.607045]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-[  260.607750] RIP: 0033:0x7c65630a04c6
-[  260.608724] Code: 47 ba 04 00 00 00 48 8b 05 3f 19 17 00 64 89 10 48 c7 c2 ff ff ff ff c9 48 89 d0 c3 0f 1f 84 00 00 00 00 00 48 8b 45 10 0f 05 <48> 89 c2 48 3d 00 f0 ff ff 77 0f c9 48 89 d0 c3 66 2e 0f 1f 84 00
-[  260.610117] RSP: 002b:00007ffca1952140 EFLAGS: 00000202 ORIG_RAX: 0000000000000000
-[  260.610741] RAX: ffffffffffffffda RBX: 00005bec3bf14ad1 RCX: 00007c65630a04c6
-[  260.613999] RDX: 0000000000010000 RSI: 00007ffca19521a8 RDI: 0000000000000003
-[  260.615257] RBP: 00007ffca1952150 R08: 0000000000000000 R09: 0000000000000000
-[  260.616460] R10: 0000000000000000 R11: 0000000000000202 R12: 00007ffca19521a0
-[  260.617561] R13: 00007ffca1969fe8 R14: 00007ffca1962210 R15: 00007ffca19521a8
-[  260.618825]  </TASK>
-[  260.619836] Modules linked in: sbpipe(OE) qrtr nfnetlink kvm_amd ccp ppdev kvm irqbypass vga16fb vgastate parport_pc parport i2c_i801 i2c_smbus i2c_mux binfmt_misc nls_iso8859_1 lpc_ich bochs input_leds mac_hid sch_fq_codel efi_pstore vmw_vsock_virtio_transport vmw_vsock_virtio_transport_common vsock ghash_clmulni_intel ahci psmouse libahci serio_raw cfg80211 dm_mirror dm_region_hash dm_log be2iscsi bnx2i cnic uio cxgb4i cxgb4 tls cxgb3i cxgb3 mdio libcxgbi libcxgb qla4xxx iscsi_boot_sysfs iscsi_tcp libiscsi_tcp libiscsi scsi_transport_iscsi msr dm_multipath dmi_sysfs qemu_fw_cfg virtiofs autofs4 aesni_intel [last unloaded: sbpipe(OE)]
-[  260.627746] ---[ end trace 0000000000000000 ]---
-[  260.629426] RIP: 0010:usercopy_abort+0x7a/0x7c
-[  260.630729] Code: 48 c7 c6 2a e5 de 8f eb 0e 48 c7 c7 3a 71 e1 8f 48 c7 c6 db 03 de 8f 52 48 89 fa 48 c7 c7 90 1a d1 8f 50 41 52 e8 56 e4 fc ff <0f> 0b 0f b6 d1 be 00 10 00 00 48 c7 c7 c0 96 aa 90 48 89 45 e0 e8
-[  260.632662] RSP: 0018:ff85bd06c26f7c10 EFLAGS: 00010246
-[  260.633757] RAX: 000000000000006e RBX: ff334c384c440000 RCX: 0000000000000000
-[  260.635792] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
-[  260.637501] RBP: ff85bd06c26f7c28 R08: 0000000000000000 R09: 0000000000000000
-[  260.638840] R10: 0000000000000000 R11: 0000000000000000 R12: 000000000000f040
-[  260.640115] R13: ff334c384c44f040 R14: 0000000000000001 R15: 00007ffca19521a8
-[  260.641319] FS:  00007c6563260080(0000) GS:ff334c392aaf6000(0000) knlGS:0000000000000000
-[  260.642340] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[  260.643425] CR2: 0000714c74800010 CR3: 0000000106ee4000 CR4: 0000000000751ef0
-[  260.644512] PKRU: 55555554
-[  261.215364] sbpipe: unregistered 2 device(s)
-[  261.388241] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
-[  261.391778] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
-[  261.397712] sbpipe: built with SBPIPE_BUG=1 (test-only faulty driver)
-[  261.436404] sbpipe: unregistered 2 device(s)
-[  261.574443] sbpipe-test[1797289354]: [TC14] end
+[  158.512701] sbpipe-test[1797292263]: [TC01] begin
+[  158.652597] sbpipe: loading out-of-tree module taints kernel.
+[  158.653113] sbpipe: module verification failed: signature and/or required key missing - tainting kernel
+[  158.662773] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
+[  158.663608] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
+[  158.663701] sbpipe: built with SBPIPE_BUG=1 (test-only faulty driver)
+[  159.331395] sbpipe-test[1797292263]: [TC01] end
+[  159.542908] sbpipe-test[1797292263]: [TC02] begin
+[  159.846607] sbpipe-test[1797292263]: [TC02] end
+[  160.013907] sbpipe-test[1797292263]: [TC03] begin
+[  160.298134] sbpipe-test[1797292263]: [TC03] end
+[  160.466972] sbpipe-test[1797292263]: [TC04] begin
+[  160.742726] sbpipe-test[1797292263]: [TC04] end
+[  160.903531] sbpipe-test[1797292263]: [TC05] begin
+[  161.487708] sbpipe-test[1797292263]: [TC05] end
+[  161.647459] sbpipe-test[1797292263]: [TC06] begin
+[  162.236432] sbpipe-test[1797292263]: [TC06] end
+[  162.398885] sbpipe-test[1797292263]: [TC07] begin
+[  162.690661] sbpipe-test[1797292263]: [TC07] end
+[  162.862012] sbpipe-test[1797292263]: [TC08] begin
+[  163.442249] sbpipe-test[1797292263]: [TC08] end
+[  163.604881] sbpipe-test[1797292263]: [TC09] begin
+[  164.424710] sbpipe-test[1797292263]: [TC09] end
+[  164.597812] sbpipe-test[1797292263]: [TC10] begin
+[  164.870733] sbpipe-test[1797292263]: [TC10] end
+[  165.033511] sbpipe-test[1797292263]: [TC11] begin
+[  166.758321] sbpipe-test[1797292263]: [TC11] end
+[  166.920318] sbpipe-test[1797292263]: [TC12] begin
+[  167.194329] sbpipe-test[1797292263]: [TC12] end
+[  167.356372] sbpipe-test[1797292263]: [TC13] begin
+[  168.050121] sbpipe-test[1797292263]: [TC13] end
+[  168.215512] sbpipe-test[1797292263]: [TC11b] begin
+[  170.078161] sbpipe-test[1797292263]: [TC11b] end
+[  170.289365] sbpipe-test[1797292263]: [TC15] begin
+[  170.319017] sbpipe: unregistered 2 device(s)
+[  170.365593] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=128)
+[  170.366060] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=128)
+[  170.366285] sbpipe: built with SBPIPE_BUG=1 (test-only faulty driver)
+[  170.512472] sbpipe: unregistered 2 device(s)
+[  170.553041] sbpipe: capacity=10 out of range [64, 1048576]
+[  170.680575] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
+[  170.681029] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
+[  170.681067] sbpipe: built with SBPIPE_BUG=1 (test-only faulty driver)
+[  170.774280] sbpipe-test[1797292263]: [TC15] end
+[  170.937950] sbpipe-test[1797292263]: [TC16] begin
+[  254.363736] sbpipe-test[1797292263]: [TC16] end
+[  254.555833] sbpipe-test[1797292263]: [TC17] begin
+[  254.873777] sbpipe-test[1797292263]: [TC17] end
+[  255.040576] sbpipe-test[1797292263]: [TC14] begin
+[  255.472417] usercopy: Kernel memory exposure attempt detected from SLUB object 'kmalloc-rnd-15-4k' (offset 0, size 65344)!
+[  255.473374] ------------[ cut here ]------------
+[  255.473453] kernel BUG at mm/usercopy.c:102!
+[  255.474346] Oops: invalid opcode: 0000 [#1] SMP NOPTI
+[  255.475656] CPU: 3 UID: 0 PID: 2581 Comm: cat Tainted: G           OE       7.0.0-48-generic #48-Ubuntu PREEMPT(lazy) 
+[  255.476073] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+[  255.476194] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
+[  255.476772] RIP: 0010:usercopy_abort+0x7a/0x7c
+[  255.477926] Code: 48 c7 c6 2a e5 5e b4 eb 0e 48 c7 c7 3a 71 61 b4 48 c7 c6 db 03 5e b4 52 48 89 fa 48 c7 c7 90 1a 51 b4 50 41 52 e8 56 e4 fc ff <0f> 0b 0f b6 d1 be 00 10 00 00 48 c7 c7 c0 96 2a b5 48 89 45 e0 e8
+[  255.479971] RSP: 0018:ff67e218426abcb0 EFLAGS: 00010246
+[  255.481543] RAX: 000000000000006e RBX: ff440b388c502000 RCX: 0000000000000000
+[  255.481995] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+[  255.482389] RBP: ff67e218426abcc8 R08: 0000000000000000 R09: 0000000000000000
+[  255.482837] R10: 0000000000000000 R11: 0000000000000000 R12: 000000000000ff40
+[  255.483473] R13: ff440b388c511f40 R14: 0000000000000001 R15: 00007ffd18dd04d8
+[  255.485020] FS:  000074ef802a6080(0000) GS:ff440b3946376000(0000) knlGS:0000000000000000
+[  255.485864] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  255.486361] CR2: 00007ffd18dd04d8 CR3: 0000000106210000 CR4: 0000000000751ef0
+[  255.487007] PKRU: 55555554
+[  255.487399] Call Trace:
+[  255.487684]  <TASK>
+[  255.488015]  __check_heap_object+0xf1/0x130
+[  255.488545]  ? aa_file_perm+0x1ad/0x3b0
+[  255.488808]  ? __virt_addr_valid+0x98/0x130
+[  255.489145]  check_heap_object+0x146/0x1c0
+[  255.489424]  __check_object_size+0x86/0xf0
+[  255.489840]  sbpipe_read+0x1b4/0x270 [sbpipe]
+[  255.490228]  ? security_file_permission+0x77/0x170
+[  255.490565]  ? rw_verify_area+0x57/0x180
+[  255.490861]  vfs_read+0xbf/0x3a0
+[  255.491118]  ? count_memcg_events+0x103/0x250
+[  255.491458]  ksys_read+0xc6/0xf0
+[  255.491693]  __x64_sys_read+0x19/0x30
+[  255.491933]  x64_sys_call+0x1ff1/0x2390
+[  255.492147]  do_syscall_64+0x105/0x580
+[  255.492394]  ? exc_page_fault+0x94/0x1e0
+[  255.492517]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[  255.492871] RIP: 0033:0x74ef800a04c6
+[  255.493506] Code: 47 ba 04 00 00 00 48 8b 05 3f 19 17 00 64 89 10 48 c7 c2 ff ff ff ff c9 48 89 d0 c3 0f 1f 84 00 00 00 00 00 48 8b 45 10 0f 05 <48> 89 c2 48 3d 00 f0 ff ff 77 0f c9 48 89 d0 c3 66 2e 0f 1f 84 00
+[  255.494559] RSP: 002b:00007ffd18dd0470 EFLAGS: 00000202 ORIG_RAX: 0000000000000000
+[  255.495058] RAX: ffffffffffffffda RBX: 00005c2844e57ad1 RCX: 000074ef800a04c6
+[  255.495505] RDX: 0000000000010000 RSI: 00007ffd18dd04d8 RDI: 0000000000000003
+[  255.495897] RBP: 00007ffd18dd0480 R08: 0000000000000000 R09: 0000000000000000
+[  255.496259] R10: 0000000000000000 R11: 0000000000000202 R12: 00007ffd18dd04d0
+[  255.496654] R13: 00007ffd18de8318 R14: 00007ffd18de0540 R15: 00007ffd18dd04d8
+[  255.499197]  </TASK>
+[  255.500195] Modules linked in: sbpipe(OE) qrtr ppdev nfnetlink kvm_amd ccp kvm parport_pc parport i2c_i801 irqbypass i2c_smbus vga16fb vgastate i2c_mux binfmt_misc lpc_ich bochs nls_iso8859_1 input_leds mac_hid sch_fq_codel efi_pstore vmw_vsock_virtio_transport vmw_vsock_virtio_transport_common vsock psmouse ahci ghash_clmulni_intel libahci serio_raw cfg80211 dm_mirror dm_region_hash dm_log be2iscsi bnx2i cnic uio cxgb4i cxgb4 tls cxgb3i cxgb3 mdio libcxgbi libcxgb qla4xxx iscsi_boot_sysfs iscsi_tcp libiscsi_tcp libiscsi scsi_transport_iscsi msr dm_multipath dmi_sysfs qemu_fw_cfg virtiofs autofs4 aesni_intel [last unloaded: sbpipe(OE)]
+[  255.507965] ---[ end trace 0000000000000000 ]---
+[  255.509775] RIP: 0010:usercopy_abort+0x7a/0x7c
+[  255.511126] Code: 48 c7 c6 2a e5 5e b4 eb 0e 48 c7 c7 3a 71 61 b4 48 c7 c6 db 03 5e b4 52 48 89 fa 48 c7 c7 90 1a 51 b4 50 41 52 e8 56 e4 fc ff <0f> 0b 0f b6 d1 be 00 10 00 00 48 c7 c7 c0 96 2a b5 48 89 45 e0 e8
+[  255.513483] RSP: 0018:ff67e218426abcb0 EFLAGS: 00010246
+[  255.514795] RAX: 000000000000006e RBX: ff440b388c502000 RCX: 0000000000000000
+[  255.516223] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+[  255.517302] RBP: ff67e218426abcc8 R08: 0000000000000000 R09: 0000000000000000
+[  255.518502] R10: 0000000000000000 R11: 0000000000000000 R12: 000000000000ff40
+[  255.519491] R13: ff440b388c511f40 R14: 0000000000000001 R15: 00007ffd18dd04d8
+[  255.520565] FS:  000074ef802a6080(0000) GS:ff440b39462f6000(0000) knlGS:0000000000000000
+[  255.521610] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  255.522982] CR2: 00005c50d66b53c0 CR3: 0000000106210000 CR4: 0000000000751ef0
+[  255.524157] PKRU: 55555554
+[  256.112548] sbpipe: unregistered 2 device(s)
+[  256.245803] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
+[  256.248132] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
+[  256.249494] sbpipe: built with SBPIPE_BUG=1 (test-only faulty driver)
+[  256.274434] sbpipe: unregistered 2 device(s)
+[  256.369419] sbpipe-test[1797292263]: [TC14] end

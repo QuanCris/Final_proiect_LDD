@@ -1,18 +1,18 @@
 [TC16b] stress /dev/sbpipe1: 4 writer, 4 reader, 60 s, record 64 byte
-    t= 10s  written=   2140222  read=   2005482 records
-    t= 20s  written=   4014073  read=   3754128 records
-    t= 30s  written=   5942366  read=   5507370 records
-    t= 40s  written=   7663687  read=   7103608 records
-    t= 50s  written=   9508546  read=   8813418 records
-    t= 60s  written=  11406208  read=  10577826 records
-    writer 0:    2870502 records, short=0
-    writer 1:    2846090 records, short=0
-    writer 2:    2868237 records, short=0
-    writer 3:    2821440 records, short=0
-    reader 0:    4779639 records,    307477120 bytes, eof=0
-    reader 1:    4691835 records,    302126656 bytes, eof=0
-    reader 2:    4623755 records,    297534016 bytes, eof=0
-    reader 3:    4673980 records,    300971072 bytes, eof=0
-    total written=11406269 records (730001216 bytes), total read=18769209 records (1208108864 bytes)
-    lost=6801071 duplicated=14164011 corrupt/mixed=107492 out_of_order=1051752 misaligned_reads=0 short_writes=0 no_eof=4 errors=0
+    t= 10s  written=   2428112  read=   6198281 records
+    t= 20s  written=   4532585  read=  11775742 records
+    t= 30s  written=   6616910  read=  17268856 records
+    t= 40s  written=   8712681  read=  22823715 records
+    t= 50s  written=  10776258  read=  28310894 records
+    t= 60s  written=  12452494  read=  32776043 records
+    writer 0:    3133128 records, short=0
+    writer 1:    3186795 records, short=0
+    writer 2:    3080043 records, short=0
+    writer 3:    3052590 records, short=0
+    reader 0:   14564502 records,    933973888 bytes, eof=0
+    reader 1:   14533014 records,    932260544 bytes, eof=0
+    reader 2:   15353584 records,    984481920 bytes, eof=0
+    reader 3:   15170447 records,    972984512 bytes, eof=0
+    total written=12452556 records (796963584 bytes), total read=59621547 records (3823700864 bytes)
+    lost=5830100 duplicated=52999091 corrupt/mixed=123779 out_of_order=5059746 misaligned_reads=0 short_writes=0 no_eof=4 errors=0
 [TC16b] FAIL

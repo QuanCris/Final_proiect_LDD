@@ -1,49 +1,50 @@
-[  326.229857] sbpipe-test[1797290140]: [TC01] begin
-[  326.530680] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
-[  326.532029] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
-[  328.209672] sbpipe-test[1797290140]: [TC01] end
-[  328.794721] sbpipe-test[1797290140]: [TC02] begin
-[  329.356196] sbpipe-test[1797290140]: [TC02] end
-[  329.975318] sbpipe-test[1797290140]: [TC03] begin
-[  330.387729] sbpipe-test[1797290140]: [TC03] end
-[  330.858897] sbpipe-test[1797290140]: [TC04] begin
-[  331.215053] sbpipe-test[1797290140]: [TC04] end
-[  331.587946] sbpipe-test[1797290140]: [TC05] begin
-[  332.232114] sbpipe-test[1797290140]: [TC05] end
-[  332.569688] sbpipe-test[1797290140]: [TC06] begin
-[  333.216733] sbpipe-test[1797290140]: [TC06] end
-[  333.614095] sbpipe-test[1797290140]: [TC07] begin
-[  333.958148] sbpipe-test[1797290140]: [TC07] end
-[  334.325721] sbpipe-test[1797290140]: [TC08] begin
-[  334.963182] sbpipe-test[1797290140]: [TC08] end
-[  335.285011] sbpipe-test[1797290140]: [TC09] begin
-[  336.644685] sbpipe-test[1797290140]: [TC09] end
-[  337.086758] sbpipe-test[1797290140]: [TC10] begin
-[  337.446983] sbpipe-test[1797290140]: [TC10] end
-[  337.873913] sbpipe-test[1797290140]: [TC11] begin
-[  339.650492] sbpipe-test[1797290140]: [TC11] end
-[  340.042588] sbpipe-test[1797290140]: [TC12] begin
-[  340.417214] sbpipe-test[1797290140]: [TC12] end
-[  340.871745] sbpipe-test[1797290140]: [TC13] begin
-[  341.636577] sbpipe-test[1797290140]: [TC13] end
-[  341.981879] sbpipe-test[1797290140]: [TC11b] begin
-[  343.711950] sbpipe-test[1797290140]: [TC11b] end
-[  343.796642] sbpipe-test[1797290140]: [TC15] begin
-[  343.841790] sbpipe: unregistered 2 device(s)
-[  343.910889] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=128)
-[  343.911829] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=128)
-[  344.232527] sbpipe: unregistered 2 device(s)
-[  344.322420] sbpipe: capacity=10 out of range [64, 1048576]
-[  344.590704] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
-[  344.592555] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
-[  344.802826] sbpipe-test[1797290140]: [TC15] end
-[  345.195225] sbpipe-test[1797290140]: [TC16] begin
-[  405.657349] sbpipe-test[1797290140]: [TC16] end
-[  405.977982] sbpipe-test[1797290140]: [TC17] begin
-[  408.677879] sbpipe-test[1797290140]: [TC17] end
-[  408.972703] sbpipe-test[1797290140]: [TC14] begin
-[  410.198507] sbpipe: unregistered 2 device(s)
-[  410.443898] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
-[  410.445376] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
-[  410.498876] sbpipe: unregistered 2 device(s)
-[  410.700902] sbpipe-test[1797290140]: [TC14] end
+[  409.711326] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+[  423.722500] sbpipe-test[1797295207]: [TC01] begin
+[  424.258285] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
+[  424.262236] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
+[  426.034567] sbpipe-test[1797295207]: [TC01] end
+[  426.558263] sbpipe-test[1797295207]: [TC02] begin
+[  426.978706] sbpipe-test[1797295207]: [TC02] end
+[  427.408722] sbpipe-test[1797295207]: [TC03] begin
+[  427.753456] sbpipe-test[1797295207]: [TC03] end
+[  428.177997] sbpipe-test[1797295207]: [TC04] begin
+[  428.554525] sbpipe-test[1797295207]: [TC04] end
+[  429.036468] sbpipe-test[1797295207]: [TC05] begin
+[  429.767482] sbpipe-test[1797295207]: [TC05] end
+[  430.255731] sbpipe-test[1797295207]: [TC06] begin
+[  430.946582] sbpipe-test[1797295207]: [TC06] end
+[  431.493918] sbpipe-test[1797295207]: [TC07] begin
+[  431.853070] sbpipe-test[1797295207]: [TC07] end
+[  432.351807] sbpipe-test[1797295207]: [TC08] begin
+[  433.163161] sbpipe-test[1797295207]: [TC08] end
+[  433.629762] sbpipe-test[1797295207]: [TC09] begin
+[  435.100082] sbpipe-test[1797295207]: [TC09] end
+[  435.564696] sbpipe-test[1797295207]: [TC10] begin
+[  436.009847] sbpipe-test[1797295207]: [TC10] end
+[  436.595116] sbpipe-test[1797295207]: [TC11] begin
+[  438.471213] sbpipe-test[1797295207]: [TC11] end
+[  438.939887] sbpipe-test[1797295207]: [TC12] begin
+[  439.367697] sbpipe-test[1797295207]: [TC12] end
+[  439.827958] sbpipe-test[1797295207]: [TC13] begin
+[  440.622880] sbpipe-test[1797295207]: [TC13] end
+[  441.137821] sbpipe-test[1797295207]: [TC11b] begin
+[  443.334192] sbpipe-test[1797295207]: [TC11b] end
+[  443.929135] sbpipe-test[1797295207]: [TC15] begin
+[  444.034799] sbpipe: unregistered 2 device(s)
+[  444.136360] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=128)
+[  444.138123] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=128)
+[  444.741157] sbpipe: unregistered 2 device(s)
+[  444.866301] sbpipe: capacity=10 out of range [64, 1048576]
+[  445.292964] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
+[  445.294107] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
+[  445.595200] sbpipe-test[1797295207]: [TC15] end
+[  446.070409] sbpipe-test[1797295207]: [TC16] begin
+[  506.602761] sbpipe-test[1797295207]: [TC16] end
+[  507.049027] sbpipe-test[1797295207]: [TC17] begin
+[  510.339573] sbpipe-test[1797295207]: [TC17] end
+[  510.903323] sbpipe-test[1797295207]: [TC14] begin
+[  512.420137] sbpipe: unregistered 2 device(s)
+[  512.847839] sbpipe: registered sbpipe0 (major=239, minor=0, capacity=4096)
+[  512.851927] sbpipe: registered sbpipe1 (major=239, minor=1, capacity=4096)
+[  512.931075] sbpipe: unregistered 2 device(s)
+[  513.191613] sbpipe-test[1797295207]: [TC14] end
